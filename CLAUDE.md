@@ -23,13 +23,18 @@ python3 tests/smoke.py        # Playwright 冒煙測試（桌機＋手機，需�
 ```
 src/template.html   頁面外殼：CSS、HTML、全部前端 JS（含 __DATA__ / __BG__ / __HIST__ 佔位符）
 src/data.js         李登輝線：ERAS、METHODS、E（111 則事件）、RELAY
-src/bgdata.js       背景補充專題 BG（目前 39 則，含 4 則 jp-*、1 則 roc-terms）
-src/history.js      台灣史：PERIODS（8 時期）、CONF、H_RAW（事件）
+src/bgdata.js       背景補充專題 BG（50 則）；每則配一篇 src/stories/<id>.js 故事導讀（規格 docs/STORY_SPEC.md，檢查 `node tests/check_stories.js`）
+src/history.js      台灣史：PERIODS（8 時期）、CONF、H_RAW（事件 258 則）
+src/people.js       人物卡 PEOPLE（43 位；`years` 要以出生年開頭，索引依此排序；評價有分歧要在 `views` 並列）
+src/threads.js      跨期主線 THREADS（含 30 分鐘／3 小時路徑）
+src/maps.js         三張地圖 GEO（底圖路徑）、MAPS（地點與事件 key）
+src/teach.js        每時期的教學包 TEACH：講義（pick／chain／think）與 8 題測驗（quiz）
 docs/               ROADMAP.md（待辦與擴充流程）、jp_events.research.json（日治原始查證資料）
 tests/smoke.py      冒煙測試
 ```
 **對話交接摘要見 `docs/CONVERSATION_DIGEST.md`（使用者的所有關鍵決定與已做的事）。**
-頁面（分頁）：台灣史（預設）｜李登輝（總覽圖＋逐年年表同一頁）｜民主接力｜政治手腕｜背景補充｜翻卡複習。
+頁面（分頁）：台灣史（預設）｜李登輝（總覽圖＋逐年年表同一頁）｜民主接力｜政治手腕｜背景補充｜翻卡複習（含時期測驗）。
+每則內容都有網址：`#event-<key>` `#person-<id>` `#period-<p>` `#topic-<bg>` `#story-<bg>` `#map-<id>` `#sheet-<p>` `#test-<p>`；地圖、講義、測驗共用全螢幕視窗 `#tool`（`openTool(k,id)`），講義靠 `@media print` 印成一頁 A4，改內容後要確認仍是一頁。
 台灣史三層下鑽：8 時期方塊（上方另有全期泳道圖）→ 該時期泳道圖（統治政權／政治與外交／李登輝線）→ 事件卡。
 
 ## 資料格式
@@ -38,8 +43,11 @@ tests/smoke.py      冒煙測試
 {y:1930, md:"10月27日", t:"霧社事件", s:"霧社事件"(圖上短標籤≤8字),
  b:"中性陳述", track:"政權"|"政治外交", conf:"verified"|"common"|"disputed",
  aliases:[{term,note}] 各方稱謂, note:"歧異/爭議說明", src:[{t,u}] 來源, bg:"背景專題id"(可選),
- ctx:"中國大陸"(可選：事件發生地不在台灣時填，會進「同期中國大陸」軌道，事件卡註明同期背景，且不顯示日本年號)}
+ ctx:"中國大陸"(可選：事件發生地不在台灣時填，會進「同期中國大陸」軌道，事件卡註明同期背景，且不顯示日本年號；"世界" 進「同期世界」軌道),
+ key:"wushe-1930"(網址與互相引用用，不可改), tip:"教學版說明，1–2 句，給老師用"（note 會收進「查證細節」）,
+ why:[{t,k}] 前因, so:[{t,k}] 影響（k："d" 直接＝有文件可證、"s" 學者解釋）, rel:[事件 key], who:[人物 id], topic, per:"p4"(強制歸期)}
 ```
+- `why`／`so` 不可重抄本文，也不可只因時間先後就寫成因果。
 - `conf` 的意思：verified＝各來源一致的事實；common＝常見說法/各來源只是記載不同階段；disputed＝學界或各方有實質爭議。有歧見的事不可標 verified。
 - 時期歸屬依 `y` 落在 `PERIODS` 的 `[a,b)` 區間。`md` 是範圍（如 1895–1902）時改放進標題，`md` 留空。
 - 時期事件沒資料時介面顯示「事件待擴充」，**不要拿未查證的事件充數**。
@@ -64,4 +72,4 @@ tests/smoke.py      冒煙測試
 - 目前發布的 Artifact 版本是 `build.py --artifact` 的產物（去掉 viewport meta，加 `claude:viewport-fit-sides`）。
 
 ## 現況與下一步
-見 `docs/HANDOFF.md`（交接狀態）、`docs/ROADMAP.md`（待辦）、`docs/PROMPTS.md`（研究者／審查者提示詞）、`docs/P4_SCOPE_DRAFT.md`（下一期範圍草案，待使用者確認）。簡述：架構與「日治時期」樣板已完成並審查；其餘 7 個時期待逐期擴充，每期一批、每批都要審查。
+見 `docs/HANDOFF.md`（交接狀態）、`docs/ROADMAP.md`（待辦）、`docs/PROMPTS.md`（研究者／審查者提示詞）。簡述：8 個時期、50 個專題與故事、43 位人物、3 張地圖、講義與測驗都已上線；之後以補來源與修正為主，每批仍要審查。`docs/P4_SCOPE_DRAFT.md` 是已完成的舊草案，只供參考。

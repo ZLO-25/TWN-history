@@ -547,6 +547,85 @@ html[data-fsz=lg] .rd-pre{font-size:16px}
 .rd-return[hidden]{display:none}
 .rd-return button{border:0;background:none;color:inherit;font:inherit;cursor:pointer;padding:4px}
 .rd-return .go{flex:1;min-width:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--seal);font-weight:600}
+/* 教學工具：地圖、講義、測驗（全螢幕） */
+.htools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}
+.htools>b{font-size:13px;color:var(--seal);margin-right:2px}
+.htools button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;min-height:40px}
+.htools button:hover{border-color:var(--seal)}
+.htools em{font-style:normal;color:var(--muted);font-size:12.5px;margin-left:4px}
+body.lecture .htools{display:none}
+.tl .rd-top{padding-inline:max(12px,calc((100vw - 1040px)/2))}
+.tl-body{max-width:1040px;margin:0 auto;padding:18px 16px 70px;font-size:16px;line-height:1.75}
+.tl-body h1{font-family:var(--display);font-size:clamp(22px,4vw,30px);line-height:1.35;margin:0 0 6px;text-wrap:balance}
+.tl-body .sum{margin:0 0 14px;color:var(--muted);max-width:64ch}
+.mp{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:20px;align-items:start}
+.mp-l{position:sticky;top:12px}
+.mp svg{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);background:color-mix(in srgb,var(--c2) 12%,var(--bg));border:1px solid var(--line);border-radius:8px}
+.mp .land{fill:var(--paper);stroke:var(--muted);stroke-width:.8}
+.mp .way{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:5 3}
+.mp .lb{font-size:14px;font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;stroke-linejoin:round}
+.mp .lb.pl{font-weight:400;font-size:12.5px;fill:var(--muted)}
+.mp .pt{cursor:pointer}.mp .pt text.n{font-size:12.5px;font-weight:700;fill:var(--paper);text-anchor:middle}
+.mp .pt:focus-visible{outline:none}.mp .pt:focus-visible .sh,.mp .pt.on .sh{stroke:var(--ink);stroke-width:3}
+.k0{fill:var(--c0);--k:var(--c0)}.k1{fill:var(--c1);--k:var(--c1)}.k2{fill:var(--c2);--k:var(--c2)}.k3{fill:var(--c3);--k:var(--c3)}
+.mp-leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0;font-size:13.5px;color:var(--muted)}
+.mp-leg span{display:inline-flex;align-items:center;gap:5px}.mp-leg svg{width:16px;height:16px;border:0;background:none}
+.mp ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mp li.pp{border:1px solid var(--line);border-left:4px solid var(--k);border-radius:8px;background:var(--paper);padding:8px 12px;scroll-margin:12px}
+.mp li.pp.on{border-color:var(--k);box-shadow:0 0 0 1px var(--k)}
+.mp li.pp>b{font-family:var(--display);font-size:16px}.mp li.pp>b i{font-style:normal;color:var(--k);margin-right:6px}
+.mp li.pp>b small{font-family:var(--body);font-weight:400;font-size:12.5px;color:var(--muted);margin-left:6px}
+.mp li.pp button{display:grid;grid-template-columns:5.2em 1fr;gap:6px;width:100%;text-align:left;border:0;border-top:1px dashed var(--line);background:none;color:var(--ink);font:inherit;font-size:15px;line-height:1.55;padding:7px 0;cursor:pointer}
+.mp li.pp button span:first-child{color:var(--seal);font-weight:700;font-variant-numeric:tabular-nums}
+.mp li.pp button:hover span:last-child{text-decoration:underline}
+.tl-note{font-size:13.5px;color:var(--muted);margin:12px 0 0;max-width:70ch}
+@media (max-width:760px){.mp{grid-template-columns:1fr;gap:12px}.mp-l{position:static}.mp svg{max-height:none}}
+/* 講義 */
+.sh-opt{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 14px;padding:10px 14px;border:1px dashed var(--line);border-radius:8px;font-size:15px}
+.sh-opt label{display:inline-flex;gap:6px;align-items:center;min-height:32px;cursor:pointer}
+.sheet{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:clamp(16px,3vw,34px)}
+.sheet h2{font-family:var(--display);font-size:17px;margin:18px 0 6px;color:var(--seal)}
+.sheet ol,.sheet ul{margin:0;padding-left:1.4em}
+.sheet .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:8px}
+.sheet .hd h1{margin:0}.sheet .hd span{color:var(--muted);font-size:14px;white-space:nowrap}
+.sh-tl{display:grid;gap:0 26px;grid-template-columns:1fr 1fr;font-size:14.5px}
+.sh-tl div{display:grid;grid-template-columns:3.2em 1fr;gap:8px;border-bottom:1px dotted var(--line);padding:4px 0;line-height:1.5;break-inside:avoid}
+.sh-tl b{color:var(--seal);font-variant-numeric:tabular-nums}
+.sh-ch{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-size:14.5px}
+.sh-ch span{border:1px solid var(--line);border-radius:6px;padding:3px 9px;background:var(--bg)}.sh-ch i{font-style:normal;color:var(--gold);font-weight:700}
+.sh-nb{border-bottom:1px solid var(--line);height:30px}
+.sh-q{break-inside:avoid;margin:0 0 10px;font-size:15px}.sh-q p{margin:0}.sh-q ul{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;font-size:14.5px}
+.sh-ft{margin-top:16px;font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+@media (max-width:640px){.sh-tl,.sh-q ul{grid-template-columns:1fr}.sheet .hd{display:block}}
+/* 測驗 */
+.qz{max-width:760px;margin:0 auto}
+.qz-bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:8px 0;margin-bottom:8px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;font-size:15px}
+.qz-bar .prog{flex:1;margin:0}
+.qz-q{border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:16px 18px;margin:0 0 14px}
+.qz-q h2{font-size:18px;line-height:1.55;margin:0 0 10px;font-family:var(--display)}
+.qz-o{display:grid;gap:8px}
+.qz-o button{display:flex;gap:10px;text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 12px;font:inherit;line-height:1.5;cursor:pointer;min-height:46px}
+.qz-o button:not([disabled]):hover{border-color:var(--seal)}
+.qz-o button[disabled]{cursor:default;opacity:.62}
+.qz-o button.ok{opacity:1;border:2px solid var(--c2);background:color-mix(in srgb,var(--c2) 12%,var(--paper));font-weight:700}
+.qz-o button.bad{opacity:1;border:2px solid var(--seal);background:color-mix(in srgb,var(--seal) 9%,var(--paper))}
+.qz-o i{font-style:normal;flex:none;color:var(--muted);font-weight:700}
+.qz-x{margin:12px 0 0;padding:10px 14px;border-left:4px solid var(--gold);background:var(--bg);border-radius:6px;font-size:15.5px}
+.qz-x p{margin:0 0 6px}
+.qz-end{text-align:center;padding:20px}
+.qz-end b{font-family:var(--display);font-size:26px;display:block}
+.pz{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;margin:8px 0 22px}
+.pz button{text-align:left;border:1px solid var(--line);border-top:3px solid var(--gold);background:var(--paper);color:var(--ink);border-radius:8px;padding:10px 12px;font:inherit;cursor:pointer}
+.pz b{display:block;font-family:var(--display);font-size:16px}.pz span{font-size:13px;color:var(--muted)}
+.pz button:hover{border-color:var(--seal)}
+.qh{font-family:var(--display);font-size:19px;margin:22px 0 2px}.qh+p{margin:0;color:var(--muted);font-size:14.5px}
+@media print{
+  body.tl-on{overflow:visible;padding:0;background:#fff}body.tl-on .wrap,body.tl-on .rd-top,body.tl-on .sh-opt,body.tl-on .rd-return{display:none!important}
+  body.tl-on{--bg:#fff;--paper:#fff;--ink:#111;--muted:#444;--line:#bbb;--seal:#8f2620;--gold:#6d5316;font-size:10.5pt}
+  .tl{position:static;display:block}.tl .rd-scroll{overflow:visible}.tl-body{max-width:none;padding:0;font-size:10.5pt;line-height:1.55}
+  .sheet{border:0;padding:0}.sheet h2{margin:10pt 0 3pt;font-size:12pt}.sheet .hd h1{font-size:18pt}.sh-tl,.sh-ch,.sh-q,.sh-q ul{font-size:10pt}.sh-tl{grid-template-columns:1fr 1fr}.sh-pb{break-before:page}
+  .sheet h2{margin:7pt 0 2pt}.sh-tl div{padding:2pt 0}.sh-tl,.sheet li{line-height:1.42}.sh-ft{margin-top:6pt;font-size:8.5pt}.sh-nb{height:20pt}.mp{grid-template-columns:8.5cm 1fr}.mp-l{position:static}}
+@page{size:A4;margin:12mm}
 @media print{.rd{position:static}.rd-top,.rd-prog,.rd-nav{display:none}.rd-scroll{overflow:visible}}
 </style>
 </head>
@@ -712,6 +791,9 @@ html[data-fsz=lg] .rd-pre{font-size:16px}
 
 <!-- 翻卡 -->
 <section id="v-quiz" role="tabpanel" hidden>
+  <h2 class="qh">時期測驗</h2><p>每個時期 8 題選擇題，答完馬上看解說；題目重視「為什麼」，不考冷門數字。</p>
+  <div class="pz" id="pzList"></div>
+  <h2 class="qh">翻卡</h2><p>看標題，先自己想年份與重要性，再翻開答案。</p>
   <div class="q-scope">範圍：
     <button class="chip" data-scope="all" aria-pressed="true">全部</button>
     <button class="chip" data-scope="key" aria-pressed="false">必記</button>
@@ -735,8 +817,13 @@ html[data-fsz=lg] .rd-pre{font-size:16px}
   <p>「台灣史」分頁：從史前與原住民社會到近年共八個時期，另有跨期主線、人物索引與學習路徑。每則事件都標示可信度（✓已查證／≈常見說法／⚑有爭議），並盡量並列各方稱謂與來源。其餘分頁是以李登輝為主體的深入內容。</p>
   <p>年號欄：1945 年以前標示日治年號（大正／昭和），之後標示民國紀年；年齡為實歲（當年 − 1923）。「必記」是理解他一生轉折最關鍵的節點，「手腕」表示附有政治手腕解析，「經國」表示標出蔣經國的影響與民主接力。</p>
   <p>事件內容、手腕解析與背景補充是根據公開史料整理的學習筆記，不是《餘生》的原文。受難人數、接班意圖等仍有爭議的說法，頁面上都有註明。每則事件下方的筆記只存在你這台裝置的瀏覽器裡。</p>
+  <p>地圖底圖：taiwan-atlas（內政部國土測繪資料）與 Natural Earth，已簡化，海岸線為現代樣貌。</p>
   <p>主要參考：行政院轉型正義資料、司法院釋字第 261 號、國家人權記憶庫「江南案」、中國時報人間副刊評論（2024.10.17）、《近代史研究所集刊》第 114 期書評、國史館與國父紀念館資料庫、中央社、關鍵評論網、Taipei Times「Taiwan in Time」專欄、洪惟仁台灣語言研究。</p>
 </footer>
+</div>
+<div class="rd tl" id="tool" role="dialog" aria-modal="true" aria-labelledby="tlTitle" hidden>
+  <div class="rd-top"><button id="tlBack" type="button">← 返回</button><div class="rd-tt"><b id="tlTitle"></b><span id="tlSub"></span></div><button id="tlShare" type="button">🔗 連結</button><button id="tlPrint" type="button">🖨 列印</button></div>
+  <div class="rd-scroll" id="tlScroll" tabindex="-1"><div class="tl-body" id="tlBody"></div></div>
 </div>
 
 <script>
@@ -746,6 +833,8 @@ __HIST__
 __PEOPLE__
 __THREADS__
 __STORIES__
+__MAPS__
+__TEACH__
 /* ---------- 共用 ---------- */
 const $=s=>document.querySelector(s);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -782,16 +871,17 @@ function setView(v,push=true){downHint(null);if(v!=="history"&&document.body.cla
   if(v!=="background")state.topic=null;syncUrl();
   if(v==="history")state.hback=null;
   refreshPill();
-  if(v==="history"){renderHistory();renderThreads()}else if(v==="overview"){renderOv();render()}else if(v==="people")renderPeople();else if(v==="background")renderBg();else if(v==="quiz"){newDeck();renderQuiz()}
+  if(v==="history"){renderHistory();renderThreads()}else if(v==="overview"){renderOv();render()}else if(v==="people")renderPeople();else if(v==="background")renderBg();else if(v==="quiz"){newDeck();renderQuiz();pzRender()}
 }
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{state.from=null;setView(t.dataset.view);window.scrollTo({top:0})});
 addEventListener("hashchange",()=>route());
-/* 每則事件、人物、時期、專題都有自己的網址（#event-… #person-… #period-… #topic-…），可直接傳給別人。
+/* 每則事件、人物、時期、專題都有自己的網址（#event-… #person-… #period-… #topic-… #map-… #sheet-… #test-…），可直接傳給別人。
    換分頁、時期、人物時新增一筆瀏覽紀錄（上一頁可返回）；同一時期內連續點事件只更新網址，不堆紀錄。 */
 const SITE="https://zlo-25.github.io/TWN-history/";
-let urlT=0,urlKeep=true,urlCat="";
+let urlT=0,urlKeep=true,urlCat="",tlCur=null;
 function urlNow(){const v=state.view;
   if(rdCur)return["story-"+rdCur.id,"story"];
+  if(tlCur)return[tlCur.k+"-"+tlCur.id,"tool"];
   if(v==="history"&&state.hp){const h=state.hsel&&H.find(x=>x.id===state.hsel);return[h?"event-"+h.key:"period-"+state.hp,"history/"+state.hp]}
   if(v==="people"&&state.person)return["person-"+state.person,"people"];
   if(v==="background"&&state.topic)return["topic-"+state.topic,"background"];
@@ -1210,7 +1300,8 @@ function hPanel(){
   $("#hTitle").textContent=p.name+"　"+p.range;$("#hSum").textContent=p.sum;
   const kb=$("#hKeys");kb.hidden=!(p.keys&&p.keys.length);kb.innerHTML=p.keys?`<h3>這個時期要記住的 3 件事</h3><ol>${p.keys.map(k=>`<li>${esc(k)}</li>`).join("")}</ol>`:"";
   {const stBtn=s=>`<button type="button" data-story="${s.id}">${esc(s.b.t)}<em>${s.min} 分</em></button>`;const ps=periodStories(p);let sb=$("#hStories");if(!sb){sb=document.createElement("div");sb.id="hStories";sb.className="hstories";kb.after(sb)}
-   sb.hidden=!ps.length;sb.innerHTML=ps.length?`<b>📖 這個時期的故事</b>${ps.slice(0,3).map(stBtn).join("")}${ps.length>3?`<details><summary>還有 ${ps.length-3} 篇</summary><div class="more">${ps.slice(3).map(stBtn).join("")}</div></details>`:""}`:"";wireStory(sb)}
+   sb.hidden=!ps.length;{let tb=$("#hTools");if(!tb){tb=document.createElement("div");tb.id="hTools";tb.className="htools";sb.after(tb)}tb.innerHTML=toolRow(p);wireTools(tb)}
+   sb.innerHTML=ps.length?`<b>📖 這個時期的故事</b>${ps.slice(0,3).map(stBtn).join("")}${ps.length>3?`<details><summary>還有 ${ps.length-3} 篇</summary><div class="more">${ps.slice(3).map(stBtn).join("")}</div></details>`:""}`:"";wireStory(sb)}
   const hs=H.filter(h=>pOfH(h)===p),es=leeInPeriod(p);
   if(!lcP)lcP=lcMake($("#lcP"),{label:"時期事件軌道",list:true,data:pData,onSelect:k=>hSelect(k,true)});
   if(!hs.length&&!es.length){$("#lcP").hidden=true;$("#hNote").textContent="這個時期的事件還沒有補完，之後會依同樣格式（中性陳述、各方稱謂、來源與可信度）逐批擴充。";cardIdle($("#hCard"),null,true);cardOpen($("#hCard"),false);return}
@@ -1254,7 +1345,7 @@ function hCard(){
   ${(h.aliases||[]).length?`<details class="alias"><summary>各方稱謂</summary><ul>${h.aliases.map(a=>`<li><b>${esc(a.term)}</b>：${esc(a.note)}</li>`).join("")}</ul></details>`:""}
   ${relHtml}${whoHtml}${thHtml}
   ${(h.src||[]).length?`<p class="src">來源：${h.src.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>`).join("、")}</p>`:`<p class="src">來源：待補</p>`}
-  <div class="act">${h.bg&&BG.find(g=>g.id===h.bg)?`<button class="pri" data-bg="${h.bg}">背景：${esc(BG.find(g=>g.id===h.bg).t)} →</button>`:""}${h.bg&&storyOf(h.bg)?`<button data-story="${h.bg}">📖 故事導讀（${storyOf(h.bg).min} 分）</button>`:""}${showLee?`<button id="hLeeNear">李登輝視角：${esc(leeShort(near))}（${near.y}）→</button>`:""}${h.key?shareBtn("event-"+h.key):""}</div>${nav}`;wire();wireShare(c);
+  <div class="act">${h.bg&&BG.find(g=>g.id===h.bg)?`<button class="pri" data-bg="${h.bg}">背景：${esc(BG.find(g=>g.id===h.bg).t)} →</button>`:""}${h.bg&&storyOf(h.bg)?`<button data-story="${h.bg}">📖 故事導讀（${storyOf(h.bg).min} 分）</button>`:""}${showLee?`<button id="hLeeNear">李登輝視角：${esc(leeShort(near))}（${near.y}）→</button>`:""}${mapsOf(h.key).map(m=>`<button data-tool="map:${m.id}">🗺 在地圖上看</button>`).slice(0,1).join("")}${h.key?shareBtn("event-"+h.key):""}</div>${nav}`;wire();wireShare(c);wireTools(c);
   c.querySelectorAll("[data-bg]").forEach(b=>b.onclick=()=>{cardOpen(c,false);state.hback={pid:state.hp,sel:k};gotoBg(b.dataset.bg)});
   wireStory(c);
   c.querySelectorAll("[data-rel]").forEach(b=>b.onclick=()=>gotoH(HK[b.dataset.rel]));
@@ -1405,7 +1496,7 @@ function rdProg(){const sc=$("#rdScroll"),m=sc.scrollHeight-sc.clientHeight;$("#
 $("#rdScroll").addEventListener("scroll",rdProg,{passive:true});
 $("#rdBack").onclick=closeStory;
 $("#rdTocBtn").onclick=()=>{const t=$("#rdToc");if(t)t.scrollIntoView({block:"start"})};
-$("#rdRetGo").onclick=()=>{if(rdRet)openStory(rdRet.id,rdRet.top)};
+$("#rdRetGo").onclick=()=>{if(!rdRet)return;if(rdRet.tool)openTool(rdRet.tool.k,rdRet.tool.id,rdRet.top);else openStory(rdRet.id,rdRet.top)};
 $("#rdRetX").onclick=()=>{$("#rdReturn").hidden=true;rdRet=null};
 addEventListener("keydown",ev=>{if(ev.key==="Escape"&&rdCur)closeStory()});
 function storyBtn(id,cls){const s=storyOf(id);return s?`<button type="button" class="${cls||"rd-open"}" data-story="${id}">📖 讀故事導讀・約 ${s.min} 分鐘</button>`:""}
@@ -1419,14 +1510,86 @@ function periodStories(p){const a=p.a,b=p.b,ev=new Set(H.filter(h=>pOfH(h)===p&&
   const n=id=>H.filter(h=>pOfH(h)===p&&h.bg===id).length;
   return STO.filter(s=>ev.has(s.id)||(s.yr[0]<b&&s.yr[1]>=a&&(s.yr[1]-s.yr[0])<(b-a)*3+60)).sort((x,y)=>n(y.id)-n(x.id))}
 
+/* ---------- 教學工具：地圖、講義、測驗 ---------- */
+const toolOk=(k,id)=>k==="map"?MAPS.some(m=>m.id===id):!!TEACH[id];
+const mapsOf=key=>key?MAPS.filter(m=>m.pts.some(q=>q.items.some(i=>i.ref===key))):[];
+// 這個時期有兩則以上事件出現在地圖上，才在時期頁列出這張地圖
+const mapsIn=p=>MAPS.filter(m=>m.p===p.id||new Set(m.pts.flatMap(q=>q.items).filter(i=>HK[i.ref]&&pOfH(HK[i.ref])===p).map(i=>i.ref)).size>1);
+const qzBest=id=>{const v=store.get("qz-"+id);return v===null?null:+v};
+function toolRow(p){const b=qzBest(p.id);
+  return `<b>教學工具</b>${mapsIn(p).map(m=>`<button type="button" data-tool="map:${m.id}">🗺 地圖<em>${esc(m.title)}</em></button>`).join("")}<button type="button" data-tool="sheet:${p.id}">🖨 一頁講義</button><button type="button" data-tool="test:${p.id}">📝 8 題測驗${b===null?"":`<em>最佳 ${b}／8</em>`}</button>`}
+function wireTools(root){root.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{const [k,id]=b.dataset.tool.split(":");openTool(k,id)})}
+function pzRender(){const box=$("#pzList");box.innerHTML=PERIODS.map(p=>{const b=qzBest(p.id);return `<button type="button" data-tool="test:${p.id}"><b>${esc(p.name)}</b><span>${esc(p.range)}${b===null?"":"・最佳 "+b+"／8"}</span></button>`}).join("");wireTools(box)}
+const optOrder=(pi,qi)=>{const at=(qi*5+pi*3+(qi>>1))%4,w=[1,2,3];for(let i=0;i<(qi+pi)%3;i++)w.push(w.shift());w.splice(at,0,0);return w};
+function openTool(k,id,top){if(!toolOk(k,id))return;
+  if(rdCur)closeStory();tlCur={k,id};downHint(null);cardOpen($("#hCard"),false);$("#rdReturn").hidden=true;rdRet=null;
+  $("#tool").hidden=false;document.body.classList.add("rd-on","tl-on");
+  ({map:drawMap,sheet:drawSheet,test:drawTest})[k](id);$("#tlPrint").hidden=k==="test";$("#tlShare").textContent="🔗 連結";
+  syncUrl();const sc=$("#tlScroll");sc.scrollTop=top||0;sc.focus({preventScroll:true})}
+function closeTool(){if(!tlCur)return;$("#tool").hidden=true;document.body.classList.remove("rd-on","tl-on");tlCur=null;
+  if(state.view==="history"&&state.hp&&$("#hTools")){const t=$("#hTools");t.innerHTML=toolRow(PERIODS.find(p=>p.id===state.hp));wireTools(t)}
+  if(state.view==="quiz")pzRender();syncUrl()}
+// 從工具跳到事件卡或專題，留一個「回到…」按鈕
+function toolJump(ref){const t=tlCur,top=$("#tlScroll").scrollTop,lab=$("#tlTitle").textContent;closeTool();
+  if(ref.startsWith("bg:"))gotoBg(ref.slice(3));else gotoH(HK[ref]);
+  rdRet={tool:t,top};$("#rdRetGo").textContent="↩ 回到："+lab;$("#rdReturn").hidden=false}
+function shp(i,x,y,r){return i===1?`<rect class="sh k1" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="3"/>`:i===2?`<path class="sh k2" d="M${x} ${y-r*1.3}L${x+r*1.3} ${y}L${x} ${y+r*1.3}L${x-r*1.3} ${y}Z"/>`:i===3?`<path class="sh k3" d="${[0,1,2,3,4,5].map(j=>{const a=Math.PI/3*j;return(j?"L":"M")+(x+r*1.15*Math.cos(a)).toFixed(1)+" "+(y+r*1.15*Math.sin(a)).toFixed(1)}).join("")}Z"/>`:`<circle class="sh k0" cx="${x}" cy="${y}" r="${r}"/>`}
+function drawMap(id){const m=MAPS.find(x=>x.id===id),g=GEO[m.geo],ks=Object.keys(m.legend);
+  $("#tlTitle").textContent=m.title;$("#tlSub").textContent="地圖・點編號或事件";
+  const X=l=>(l-g.b[0])/(g.b[2]-g.b[0])*g.W,Y=l=>(g.b[3]-l)/(g.b[3]-g.b[1])*g.H;
+  const lab=(x,y,at,t,c,o)=>{const d={l:[-o,5,"end"],r:[o,5,"start"],t:[0,-o,"middle"],b:[0,o+11,"middle"]}[at];return `<text class="lb ${c}" x="${(x+d[0]).toFixed(1)}" y="${(y+d[1]).toFixed(1)}" text-anchor="${d[2]}">${esc(t)}</text>`};
+  const way=(m.lines||[]).map(w=>`<polyline class="way" points="${w.pts.map(q=>X(q[0]).toFixed(1)+","+Y(q[1]).toFixed(1)).join(" ")}"/>`).join("");
+  const pl=(m.places||[]).map(q=>`<circle cx="${X(q.x)}" cy="${Y(q.y)}" r="2.5" fill="var(--muted)"/>`+lab(X(q.x),Y(q.y),q.at,q.lab,"pl",7)).join("");
+  const pts=m.pts.map((q,i)=>{const x=X(q.x),y=Y(q.y),k=ks.indexOf(q.k);return `<g class="pt" tabindex="0" role="button" data-i="${i}" aria-label="${i+1} ${esc(q.lab)}">${shp(k,x,y,10)}<text class="n" x="${x}" y="${y+4.5}">${i+1}</text>${lab(x,y,q.at,q.lab,"",16)}</g>`}).join("");
+  $("#tlBody").innerHTML=`<h1>${esc(m.title)}</h1><p class="sum">${esc(m.sum)}</p><div class="mp"><div class="mp-l"><svg viewBox="0 0 ${g.W} ${g.H}" role="group" aria-label="${esc(m.title)}"><path class="land" d="${g.d}"/>${way}${pl}${pts}</svg>
+   <div class="mp-leg">${ks.map((k,i)=>`<span><svg viewBox="0 0 16 16" aria-hidden="true">${shp(i,8,8,5.5)}</svg>${esc(m.legend[k])}</span>`).join("")}${(m.lines||[]).map(w=>`<span><svg viewBox="0 0 16 16" aria-hidden="true"><path class="way" d="M0 8H16"/></svg>${esc(w.lab)}</span>`).join("")}</div></div>
+   <ol>${m.pts.map((q,i)=>`<li class="pp k${ks.indexOf(q.k)}" data-i="${i}"><b><i>${i+1}</i>${esc(q.lab)}<small>${esc(m.legend[q.k])}</small></b>${q.items.map(t=>`<button type="button" data-ref="${t.ref}"><span>${esc(t.y)}</span><span>${esc(t.t)}</span></button>`).join("")}</li>`).join("")}</ol></div><p class="tl-note">${esc(m.note)}</p>`;
+  const B=$("#tlBody"),pick=i=>{B.querySelectorAll(".on").forEach(n=>n.classList.remove("on"));B.querySelectorAll(`[data-i="${i}"]`).forEach(n=>n.classList.add("on"));B.querySelector(`li[data-i="${i}"]`).scrollIntoView({block:"nearest",behavior:"smooth"})};
+  B.querySelectorAll(".pt").forEach(n=>{n.onclick=()=>pick(n.dataset.i);n.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(n.dataset.i)}}});
+  B.querySelectorAll("[data-ref]").forEach(b=>b.onclick=()=>toolJump(b.dataset.ref))}
+let shOpt={q:false,a:false};
+function drawSheet(id){const p=PERIODS.find(x=>x.id===id),t=TEACH[id],pi=PERIODS.indexOf(p);
+  $("#tlTitle").textContent="講義："+p.name;$("#tlSub").textContent="可列印成 A4，或存成 PDF";
+  const ev=t.pick.map(k=>HK[k]).sort((a,b)=>lcYear(a.y,a.md)-lcYear(b.y,b.md)),AB="ABCD";
+  const who=[...new Set(H.filter(h=>pOfH(h)===p&&!h.ctx).flatMap(h=>h.who||[]))].map(w=>PK[w]).filter(Boolean).slice(0,5);
+  $("#tlBody").innerHTML=`<div class="sh-opt"><label><input type="checkbox" id="shQ" ${shOpt.q?"checked":""}>附 8 題測驗</label><label><input type="checkbox" id="shA" ${shOpt.a?"checked":""}>附解答（老師用）</label><span style="color:var(--muted);font-size:14px">按右上角「列印」，在印表機選「另存為 PDF」就能存檔。</span></div>
+  <div class="sheet"><div class="hd"><h1>${esc(p.name)}</h1><span>${esc(p.range)}</span></div><p style="margin:0">${esc(p.sum)}</p>
+  <h2>要記住的 3 件事</h2><ol>${(p.keys||[]).map(k=>`<li>${esc(k)}</li>`).join("")}</ol>
+  <h2>先後順序（箭頭只表示時間先後，不等於因果）</h2><div class="sh-ch">${t.chain.map(c=>`<span>${esc(c)}</span>`).join("<i>→</i>")}</div>
+  <h2>時間線</h2><div class="sh-tl">${ev.map(h=>`<div><b>${h.y}</b><span>${esc(h.t)}${h.conf==="disputed"?"（⚑ 說法有爭議）":""}</span></div>`).join("")}</div>
+  ${who.length?`<h2>認識這些人</h2><ul>${who.map(w=>`<li><b>${esc(w.name)}</b>：${esc(w.one)}</li>`).join("")}</ul>`:""}
+  <h2>想一想</h2><ol>${t.think.map(k=>`<li>${esc(k)}</li>`).join("")}</ol><div class="sh-nb"></div><div class="sh-nb"></div>
+  ${shOpt.q?`<div class="sh-pb"><h2>測驗：${esc(p.name)}</h2>${t.quiz.map((q,i)=>`<div class="sh-q"><p><b>${i+1}.</b> ${esc(q[0])}</p><ul>${optOrder(pi,i).map((o,j)=>`<li>(${AB[j]}) ${esc(q[1+o])}</li>`).join("")}</ul></div>`).join("")}</div>`:""}
+  ${shOpt.a?`<div class="sh-pb"><h2>測驗解答：${esc(p.name)}</h2><ol>${t.quiz.map((q,i)=>`<li><b>(${AB[optOrder(pi,i).indexOf(0)]}) ${esc(q[1])}</b>　${esc(q[5])}</li>`).join("")}</ol></div>`:""}
+  <p class="sh-ft">出處：「中華民國、台灣史」年表 ${SITE}#period-${p.id} ，每則事件的來源與各方說法請看網站上的事件卡。</p></div>`;
+  $("#shQ").onchange=e=>{shOpt.q=e.target.checked;drawSheet(id)};$("#shA").onchange=e=>{shOpt.a=e.target.checked;drawSheet(id)}}
+function drawTest(id){const p=PERIODS.find(x=>x.id===id),t=TEACH[id],pi=PERIODS.indexOf(p),AB="ABCD";let done=0,ok=0;const wrong=[];
+  $("#tlTitle").textContent="測驗："+p.name;$("#tlSub").textContent="8 題選擇題・選了就看解說";
+  const B=$("#tlBody");
+  B.innerHTML=`<div class="qz"><h1>${esc(p.name)}　${esc(p.range)}</h1><div class="qz-bar"><div class="prog"><i id="qzP"></i></div><span id="qzS" aria-live="polite">0／8</span></div>
+  ${t.quiz.map((q,i)=>`<div class="qz-q" data-q="${i}"><h2>${i+1}. ${esc(q[0])}</h2><div class="qz-o">${optOrder(pi,i).map((o,j)=>`<button type="button" data-o="${o}"><i>${AB[j]}</i><span>${esc(q[1+o])}</span></button>`).join("")}</div><div class="qz-x" aria-live="polite" hidden></div></div>`).join("")}<div class="qz-end" id="qzE" hidden></div></div>`;
+  B.querySelectorAll(".qz-q").forEach(d=>{const q=t.quiz[+d.dataset.q],bs=[...d.querySelectorAll(".qz-o button")];
+    bs.forEach(b=>b.onclick=()=>{const right=b.dataset.o==="0";done++;if(right)ok++;else wrong.push(+d.dataset.q+1);
+      bs.forEach(x=>{x.disabled=true;if(x.dataset.o==="0"){x.classList.add("ok");x.querySelector("i").textContent="✓"}});if(!right){b.classList.add("bad");b.querySelector("i").textContent="✗"}
+      const x=d.querySelector(".qz-x"),bg=q[6].startsWith("bg:");x.hidden=false;x.innerHTML=`<p><b>${right?"答對了。":"正確答案："+esc(q[1])+"。"}</b>${esc(q[5])}</p><button type="button" class="linkbtn">${bg?"看背景專題":"看事件卡與來源"} →</button>`;x.querySelector("button").onclick=()=>toolJump(q[6]);
+      $("#qzP").style.width=done/8*100+"%";$("#qzS").textContent=`答對 ${ok}・已答 ${done}／8`;
+      if(done===8){const best=qzBest(id);if(best===null||ok>best)store.set("qz-"+id,ok);const n=PERIODS[pi+1],e=$("#qzE");e.hidden=false;
+        e.innerHTML=`<b>${ok}／8 題</b><p>${ok===8?"全對！可以試著把每題的「為什麼」講給別人聽。":"可以回頭看第 "+wrong.sort((a,b)=>a-b).join("、")+" 題的解說。"}</p><div class="q-act" style="justify-content:center"><button type="button" id="qzR">再做一次</button>${n?`<button type="button" class="pri" id="qzN">下一個時期：${esc(n.name)} →</button>`:""}</div>`;
+        $("#qzR").onclick=()=>openTool("test",id);if(n)$("#qzN").onclick=()=>openTool("test",n.id)}})})}
+$("#tlBack").onclick=closeTool;$("#tlPrint").onclick=()=>print();
+$("#tlShare").onclick=()=>{const b=document.createElement("button");b.dataset.share=tlCur.k+"-"+tlCur.id;const w=document.createElement("div");w.append(b);wireShare(w);b.onclick();setTimeout(()=>{$("#tlShare").textContent=b.textContent.startsWith("✓")?"✓ 已複製":b.textContent},250)};
+addEventListener("keydown",ev=>{if(ev.key==="Escape"&&tlCur)closeTool()});
+
 /* ---------- 回頂部 ---------- */
 addEventListener("scroll",()=>{$("#totop").hidden=scrollY<600},{passive:true});
 $("#totop").onclick=()=>scrollTo({top:0});
 $("#downhint").onclick=()=>{const el=dnEl;downHint(null);if(el)el.scrollIntoView({block:"start",behavior:"smooth"})};
 
-function route(){const h=decodeURIComponent(location.hash.slice(1)),m=/^(story|event|period|person|topic)-(.+)$/.exec(h),id=m&&m[2];
+function route(){const h=decodeURIComponent(location.hash.slice(1)),m=/^(story|event|period|person|topic|map|sheet|test)-(.+)$/.exec(h),id=m&&m[2];
   if(m&&m[1]==="story"&&storyOf(id)){if(state.view!=="background")setView("background");openStory(id);syncUrl(true);return}
   closeStory();
+  if(m&&/^(map|sheet|test)$/.test(m[1])&&toolOk(m[1],id)){const pid=m[1]==="map"?MAPS.find(x=>x.id===id).p:id;setView("history");hallOpen(pid);openTool(m[1],id);setTimeout(()=>$("#hPanel").scrollIntoView({block:"start",behavior:"instant"}),60);syncUrl(true);return}
+  closeTool();
   if(m&&m[1]==="event"&&HK[id]){const e=HK[id];setView("history");hallOpen(pOfH(e).id,e.id);setTimeout(()=>{if(innerWidth>=700&&!document.body.classList.contains("lecture"))$("#hCard").scrollIntoView({block:"start"})},80)}
   else if(m&&m[1]==="period"&&PERIODS.some(p=>p.id===id)){setView("history");hallOpen(id)}
   else if(m&&m[1]==="person"&&PK[id]){state.person=id;setView("people");setTimeout(()=>$("#pCard").scrollIntoView({block:"start"}),30)}

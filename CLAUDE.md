@@ -24,7 +24,7 @@ python3 tests/smoke.py        # Playwright 冒煙測試（桌機＋手機，需�
 src/template.html   頁面外殼：CSS、HTML、全部前端 JS（含 __DATA__ / __BG__ / __HIST__ 佔位符）
 src/data.js         李登輝線：ERAS、METHODS、E（111 則事件）、RELAY
 src/bgdata.js       背景補充專題 BG（50 則）；每則配一篇 src/stories/<id>.js 故事導讀（規格 docs/STORY_SPEC.md，檢查 `node tests/check_stories.js`）
-src/history.js      台灣史：PERIODS（8 時期）、CONF、H_RAW（事件 258 則）
+src/history.js      台灣史：PERIODS（8 時期）、CONF、H_RAW（事件 259 則）
 src/people.js       人物卡 PEOPLE（43 位；`years` 要以出生年開頭，索引依此排序；評價有分歧要在 `views` 並列）
 src/threads.js      跨期主線 THREADS（含 30 分鐘／3 小時路徑）
 src/maps.js         三張地圖 GEO（底圖路徑）、MAPS（地點與事件 key）

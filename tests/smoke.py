@@ -85,7 +85,7 @@ with sync_playwright() as p:
         pg.locator("#backpill").dispatch_event("click"); pg.wait_for_timeout(300)
         check(f"{n} 返回後回到事件卡", ev("state.view")=="history" and ev("!!state.hsel"))
         pg.click('.tab[data-view="people"]'); pg.wait_for_timeout(200)
-        check(f"{n} 人物索引 32 張", pg.locator("#pGrid .pb").count()==32)
+        check(f"{n} 人物索引 43 張", pg.locator("#pGrid .pb").count()==43)
         pg.locator("#pCard [data-h]").first.dispatch_event("click") if ev("!document.getElementById('pCard').hidden") else None
         ev("state.person='goto-shinpei';renderPeople()"); pg.wait_for_timeout(100)
         check(f"{n} 評價分歧的人物並列各方評價", pg.locator("#pCard .views li").count()>=2)
@@ -227,6 +227,27 @@ with sync_playwright() as p:
                 check(f"{n} 「回到故事」重新開啟同一篇", pg.locator("#reader").is_visible() and ev("rdCur.id") == sid)
             pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
             check(f"{n} Esc 關閉閱讀模式", not pg.locator("#reader").is_visible())
+        # 教學工具：地圖、講義、測驗
+        check(f"{n} 教學包資料完整（每期 8 題、4 個選項、引用都能解析）", ev("""PERIODS.every(p=>{const t=TEACH[p.id];return t&&t.quiz.length===8&&t.pick.every(k=>HK[k])&&t.think.length>1&&t.quiz.every(q=>q.length===7&&new Set(q.slice(1,5)).size===4&&(q[6].startsWith('bg:')?BG.some(b=>b.id===q[6].slice(3)):HK[q[6]]))})&&MAPS.every(m=>m.pts.every(q=>m.legend[q.k]&&q.items.every(i=>HK[i.ref])))"""))
+        pg.goto(URL + "#map-strait"); pg.wait_for_timeout(400)
+        check(f"{n} 地圖網址直接開啟，編號數與清單數一致", pg.locator("#tool").is_visible() and pg.locator("#tlBody .pt").count() == pg.locator("#tlBody li.pp").count() == 7)
+        check(f"{n} 地圖無水平捲軸", ev("document.getElementById('tlScroll').scrollWidth<=innerWidth"))
+        pg.locator("#tlBody li.pp button").first.click(); pg.wait_for_timeout(400)
+        check(f"{n} 點地圖上的事件會開事件卡並出現「回到地圖」", ev("state.hsel") == ev("HK['guningtou-1949'].id") and pg.locator("#rdReturn").is_visible())
+        check(f"{n} 事件卡有「在地圖上看」", pg.locator("#hCard [data-tool='map:strait']").count() == 1)
+        pg.locator("#rdRetGo").dispatch_event("click"); pg.wait_for_timeout(300)
+        check(f"{n} 可回到同一張地圖", pg.locator("#tool").is_visible() and ev("tlCur.id") == "strait")
+        pg.keyboard.press("Escape"); pg.wait_for_timeout(200)
+        check(f"{n} Esc 關閉教學工具", not pg.locator("#tool").is_visible())
+        ev("openTool('test','p4')"); pg.wait_for_timeout(200)
+        for i in range(8):
+            pg.locator(".qz-q").nth(i).locator(f"button[data-o='{0 if i else 1}']").click()
+        check(f"{n} 測驗會計分並顯示解說與下一期", "7／8" in pg.inner_text("#qzE") and pg.locator(".qz-x:visible").count() == 8 and pg.locator("#qzN").is_visible())
+        ev("openTool('sheet','p4')"); pg.wait_for_timeout(200)
+        pg.locator("#shA").check(); pg.wait_for_timeout(100)
+        check(f"{n} 講義有三件事、時間線，可附解答", pg.locator(".sheet .sh-tl div").count() >= 8 and "測驗解答" in pg.inner_text(".sheet"))
+        pg.locator("#tlBack").click(); pg.wait_for_timeout(200)
+        check(f"{n} 時期頁有教學工具列", pg.locator("#hTools [data-tool]").count() >= 2)
         # 其他分頁不報錯
         for v in ["relay", "methods", "background", "quiz", "people"]:
             pg.click(f'.tab[data-view="{v}"]'); pg.wait_for_timeout(150)

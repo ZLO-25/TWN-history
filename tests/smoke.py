@@ -18,6 +18,8 @@ def check(name, cond, info=""):
 with sync_playwright() as p:
     b = p.chromium.launch(**({"executable_path": os.environ["CHROME"]} if os.environ.get("CHROME") else {}))
     for w, h, n in [(1400, 900, "桌機"), (400, 850, "手機")]:
+        if len(sys.argv) > 1 and n not in sys.argv[1:]:  # 可只跑一種寬度：python3 tests/smoke.py 手機
+            continue
         errs = []
         pg = b.new_page(viewport={"width": w, "height": h})
         pg.on("pageerror", lambda e: errs.append(str(e)))
@@ -106,7 +108,7 @@ with sync_playwright() as p:
         check(f"{n} 全站搜尋能找到事件與人物", pg.locator("#hsRes button").count()>=3 and "人物" in pg.inner_text("#hsRes"))
         pg.locator("#hsRes button").first.dispatch_event("click"); pg.wait_for_timeout(300)
         check(f"{n} 點搜尋結果會開啟對應內容", ev("state.hp!==null||state.view!=='history'"))
-        pg.fill("#hs",""); pg.dispatch_event("#hs","input")
+        pg.click('.tab[data-view="history"]'); pg.fill("#hs",""); pg.dispatch_event("#hs","input")
         pg.locator("#goPath30").dispatch_event("click"); pg.wait_for_timeout(300)
         check(f"{n} 30 分鐘路徑展開 15 步", pg.locator("#thPanel .flow li").count()==15)
         pg.locator("#goPath180").dispatch_event("click"); pg.wait_for_timeout(300)
@@ -125,9 +127,40 @@ with sync_playwright() as p:
         check(f"{n} 台灣史翻卡可選單一時期", "清領" in pg.inner_text("#quiz") or "第 1 /" in pg.inner_text("#quiz"))
         pg.locator("#flip").dispatch_event("click"); pg.wait_for_timeout(200)
         check(f"{n} 台灣史翻卡翻開後有答案與事件卡連結", pg.locator("#qgo").count()==1 and pg.locator("#quiz .yr").count()==1)
+        # 搜尋：不同寫法找到同一件事、搜得到故事內文、純數字不誤中年份
+        check(f"{n} 搜尋：臺／台 視為相同", ev("siteSearch('臺北帝國大學').length===siteSearch('台北帝國大學').length&&siteSearch('臺北帝國大學').length>0"))
+        check(f"{n} 搜尋：228 與二二八結果相同", ev("siteSearch('228').length===siteSearch('二二八').length&&siteSearch('228').length>=10"))
+        check(f"{n} 搜尋：921 第一筆是九二一、不會找到 1921 年", ev("/九二一/.test(siteSearch('921')[0].lab)&&!siteSearch('921').some(x=>x.y===1921&&!/921(?!\\d)/.test(x.raw.replace(/1921/g,'')))"))
+        check(f"{n} 搜尋：年份先列當年事件", ev("siteSearch('1949')[0].y===1949"))
+        check(f"{n} 搜尋：蔣介石與蔣中正結果相同", ev("siteSearch('蔣介石').length===siteSearch('蔣中正').length&&siteSearch('蔣介石')[0].k==='人物'"))
+        check(f"{n} 搜尋找得到故事", ev("siteSearch('古寧頭').some(x=>x.k==='故事')"))
+        # 每則事件、人物、時期、專題都有網址；上一頁回到前一個分頁
+        for hsh, cond in [("#event-tca-1921", "state.hp==='p3'&&state.hsel===HK['tca-1921'].id"), ("#person-lei-zhen", "state.view==='people'&&state.person==='lei-zhen'"),
+                          ("#period-p2", "state.hp==='p2'"), ("#topic-wushe", "state.view==='background'&&document.getElementById('bg-wushe').open")]:
+            pg.goto("about:blank"); pg.goto(URL + hsh); pg.wait_for_timeout(300)
+            check(f"{n} 網址 {hsh} 直接開啟對應內容且保留網址", ev(cond) and ev("location.hash") == hsh, ev("location.hash"))
+        pg.goto("about:blank"); pg.goto(URL); pg.wait_for_timeout(300)
+        pg.click('.tab[data-view="people"]'); pg.wait_for_timeout(150); pg.click('.tab[data-view="quiz"]'); pg.wait_for_timeout(150)
+        pg.go_back(); pg.wait_for_timeout(250)
+        check(f"{n} 上一頁回到前一個分頁", ev("state.view") == "people")
+        ev("gotoH(HK['tca-1921'])"); pg.wait_for_timeout(150); ev("hSelect(HK['wushe-1930'].id,true)"); pg.wait_for_timeout(150)
+        check(f"{n} 點事件會更新網址", ev("location.hash") == "#event-wushe-1930")
+        pg.go_back(); pg.wait_for_timeout(250)
+        check(f"{n} 同一時期連續點事件不堆疊上一頁", ev("state.view") == "people")
+        # 講課模式：事件卡在畫面內，跨時期接續
+        ev("setView('history');hallOpen('p1');setLecture(true)"); pg.wait_for_timeout(300)
+        for _ in range(3):
+            pg.keyboard.press("ArrowRight"); pg.wait_for_timeout(80)
+        check(f"{n} 講課模式事件標題在畫面內", ev("(r=>r.top>=0&&r.bottom<innerHeight)(document.querySelector('#hCard h3').getBoundingClientRect())"), ev("document.querySelector('#hCard h3').getBoundingClientRect().top"))
+        check(f"{n} 講課模式最小字 ≥16px", ev("Math.min(...[...document.querySelectorAll('#hCard *')].filter(e=>e.offsetParent&&[...e.childNodes].some(c=>c.nodeType===3&&c.data.trim())).map(e=>parseFloat(getComputedStyle(e).fontSize)))") >= 16)
+        ev("hSelect(lcP.order[lcP.order.length-1].key)"); pg.keyboard.press("ArrowRight"); pg.wait_for_timeout(150)
+        check(f"{n} 講到最後一則會接下一個時期", ev("state.hp") == "p2" and ev("!!state.hsel"))
+        ev("setLecture(false)"); pg.wait_for_timeout(100)
+        ev("hallOpen('p5')"); pg.wait_for_timeout(200)
+        check(f"{n} 時期故事預設只列 3 篇，其餘收合", pg.locator("#hStories>button").count() == 3 and pg.locator("#hStories details").count() == 1)
         # --- UI/UX 改善（docs/UIUX_PLAN.md）---
         ev("setView('history');state.hp=null;renderHistory();window.scrollTo(0,0)"); pg.wait_for_timeout(200)
-        check(f"{n} 副標不含李登輝數字「111」", "111" not in pg.inner_text(".masthead .sub") and "從 1624 年到今天" in pg.inner_text(".masthead .sub"))
+        check(f"{n} 副標不含李登輝數字「111」", "111" not in pg.inner_text(".masthead .sub") and "從史前到今天" in pg.inner_text(".masthead .sub"))
         check(f"{n} #total 在李登輝頁且有數字", ev("!!document.querySelector('#v-overview #total')") and ev("/^\\d+$/.test(document.getElementById('total').textContent)") and ev("/^\\d+$/.test(document.getElementById('mtotal').textContent)") and ev("/^\\d+$/.test(document.getElementById('cktotal').textContent)"))
         check(f"{n} 搜尋框寬度 ≥ 容器 90%", ev("document.getElementById('hs').getBoundingClientRect().width/document.querySelector('.hsearch').getBoundingClientRect().width") >= 0.9 and ev("document.getElementById('hs').getBoundingClientRect().height") >= 44)
         check(f"{n} 「從這裡開始」三張行動卡", pg.locator(".pcards .pcard").count() == 3 and pg.locator("#goPath30 .pd").count() == 1)

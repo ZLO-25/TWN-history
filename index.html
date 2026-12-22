@@ -257,7 +257,7 @@ mark{background:color-mix(in srgb,var(--gold) 30%,transparent);color:inherit;bor
 .hsres{margin-top:6px;border:1px solid var(--line);border-radius:8px;background:var(--paper);max-height:320px;overflow:auto}
 .hsres button{display:flex;gap:8px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 12px;font:inherit;color:var(--ink);cursor:pointer}
 .hsres button:last-child{border-bottom:0}.hsres button:hover{background:var(--bg)}
-.hsres .hk{flex:none;font-size:12px;color:var(--muted);min-width:3.2em}
+.hsres .hk{flex:none;font-size:12px;color:var(--muted);min-width:4.4em}
 .hsres .hn{padding:9px 12px;color:var(--muted);font-size:14px}
 .paths{margin-block:14px 8px}
 .paths h2{font-family:var(--display);font-size:18px;margin:0 0 8px}
@@ -278,10 +278,23 @@ mark{background:color-mix(in srgb,var(--gold) 30%,transparent);color:inherit;bor
 .hallhelp summary{cursor:pointer;color:var(--muted);font-size:14px;padding-block:6px}
 .hallhelp .hallnote{margin:4px 0 0;font-size:14.5px;color:var(--muted);max-width:72ch}
 body.lecture .hall,body.lecture #hBlocks,body.lecture .hbh,body.lecture #threads,body.lecture .hsearch,body.lecture .hint3,body.lecture .paths h2,body.lecture .pcard:not(#lectureBtn),body.lecture #lectureBtn .pd,body.lecture .intro{display:none}
-body.lecture .pcards{display:block}
-body.lecture #lectureBtn{display:inline-flex;width:auto;border-top-width:1px}
-body.lecture #hCard{font-size:1.2em}
-body.lecture #hCard .src{font-size:.8em}
+/* 講課模式：一張事件卡佔滿畫面，上方工具列固定；圖表預設收起（保留寬度，順序照圖表） */
+body.lecture .masthead,body.lecture .tabs,body.lecture .paths,body.lecture footer,body.lecture .hhead,body.lecture #hKeys,body.lecture #hStories,body.lecture #hNote,body.lecture #hCard .nav,body.lecture #hCard .lc-x,body.lecture .downhint,body.lecture .totop,body.lecture #hCard .share{display:none!important}
+.lecbar{display:none}
+body.lecture .lecbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;position:sticky;top:0;z-index:30;padding:10px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.lecbar button,.lecbar select{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:8px;padding:8px 14px;font:inherit;font-size:16px;min-height:44px;cursor:pointer}
+.lecbar .go{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lecbar button[aria-pressed=true]{border-color:var(--seal);color:var(--seal)}
+.lecbar .pos{font-size:16px;color:var(--muted);margin-inline:4px auto;font-variant-numeric:tabular-nums}
+body.lecture .hpanel{margin-top:0;border-top:0;padding-top:0}
+body.lecture:not(.lec-chart) #lcP{height:0;overflow:hidden;visibility:hidden}
+body.lecture .lc-split .lc-card,body.lecture .lc-card.open{position:static;display:block;max-width:1200px;max-height:none;overflow:visible;margin:16px auto 0;padding:clamp(18px,3vw,40px);border:0;border-radius:0;box-shadow:none;background:none;animation:none}
+body.lecture #hCard .d{font-size:clamp(18px,1.7vw,26px)}
+body.lecture #hCard h3{font-size:clamp(28px,3.6vw,54px);line-height:1.3;margin:.25em 0 .5em}
+body.lecture #hCard :is(p,.hnote,.cause ul,.alias li){font-size:clamp(19px,1.75vw,28px);line-height:1.7}
+body.lecture #hCard .cause h4{font-size:clamp(18px,1.5vw,24px)}
+body.lecture #hCard :is(.src,.kind,.kindnote,.rowr,.rowr button,.act button,summary,.badge,.topic,.vnote p){font-size:16px}
+@media (max-width:700px){.lecbar button,.lecbar select{padding:6px 10px;font-size:15px}}
 /* 翻卡 */
 .quiz{margin-top:18px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:22px}
 .q-scope{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px;align-items:center;font-size:13px;color:var(--muted)}
@@ -467,6 +480,18 @@ footer p{margin:0 0 6px;max-width:70ch}
 .hstories>b{font-size:13px;color:var(--seal);margin-right:2px}
 .hstories button{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer}
 .hstories button:hover{border-color:var(--seal)}
+.hstories details{display:contents}
+.hstories summary{cursor:pointer;list-style:none;border:1px dashed var(--line);border-radius:6px;padding:4px 10px;font-size:13px;color:var(--muted)}
+.hstories summary::-webkit-details-marker{display:none}
+.hstories .more{display:flex;flex-wrap:wrap;gap:6px;flex-basis:100%}
+/* 查證細節（收合）與複製連結 */
+.vnote{margin:10px 0;border:1px solid var(--line);border-radius:6px;padding:0 12px;font-size:14px}
+.vnote summary{cursor:pointer;color:var(--muted);padding:8px 0;font-size:14px}
+.vnote p{font-size:14.5px;color:var(--ink);line-height:1.8;overflow-wrap:anywhere}
+.hsres button>span:last-child{min-width:0}
+.hsres small{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.hsres mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;border-radius:2px}
+.rd-hint{font-size:13px;color:var(--muted);margin:-.7em 0 1.1em}
 .hstories button em{font-style:normal;color:var(--muted);font-size:12px;margin-left:4px}
 body.rd-on{overflow:hidden}
 .rd{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column}
@@ -531,7 +556,7 @@ html[data-fsz=lg] .rd-pre{font-size:16px}
 <header class="masthead">
   <div>
     <h1>中華民國、台灣史</h1>
-    <p class="sub">從 1624 年到今天，用一張圖看懂誰在什麼時候統治台灣；每則事件都附來源與可信度。</p>
+    <p class="sub">從史前到今天，用一張圖看懂誰在什麼時候統治台灣；台灣史分頁的每則事件都附來源與可信度。</p>
   </div>
   <div class="mtools"><button class="theme fsz" id="fsz" aria-label="切換字級" aria-pressed="false" title="切換字級（一般／大字）">A＋</button><button class="theme" id="theme" aria-label="切換深色／淺色" title="切換深色／淺色">◐</button></div>
 </header>
@@ -553,7 +578,7 @@ html[data-fsz=lg] .rd-pre{font-size:16px}
 <section id="v-history" role="tabpanel">
   <div class="hsearch">
     <svg class="mag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
-    <input type="search" id="hs" placeholder="搜尋全站：人名、事件、專題、年份（如 鄭成功、1949、釋字第261號）" aria-label="搜尋全站">
+    <input type="search" id="hs" placeholder="搜尋全站（含故事內文）：人名、事件、年份（如 鄭成功、1949、228）" aria-label="搜尋全站">
     <div id="hsRes" class="hsres" hidden></div>
   </div>
   <div class="paths">
@@ -561,7 +586,7 @@ html[data-fsz=lg] .rd-pre{font-size:16px}
     <div class="pcards">
       <button class="pcard" id="goPath30"><span class="pt">30 分鐘路徑</span><span class="pd">第一次看：只走最關鍵的事件</span></button>
       <button class="pcard" id="goPath180"><span class="pt">3 小時路徑</span><span class="pd">完整走一遍八個時期</span></button>
-      <button class="pcard" id="lectureBtn" aria-pressed="false"><span class="pt">講課模式</span><span class="pd">投影教學用：放大字、← → 逐則切換</span></button>
+      <button class="pcard" id="lectureBtn" aria-pressed="false"><span class="pt">講課模式</span><span class="pd">投影教學用：一則佔滿畫面、← → 切換</span></button>
     </div>
   </div>
   <div class="hint3" id="hint3"><ol aria-label="使用步驟"><li><b>①</b>選時期</li><li><b>②</b>看泳道圖</li><li><b>③</b>點事件看來源與可信度</li></ol><button type="button" id="hintOff">知道了 ✕</button></div>
@@ -573,6 +598,7 @@ html[data-fsz=lg] .rd-pre{font-size:16px}
   <h3 class="hbh">八個時期（點一個進去看）</h3>
   <div class="hblocks" id="hBlocks"></div>
   <div id="hPanel" class="hpanel" hidden>
+    <div class="lecbar" id="lecBar"><button type="button" class="go" id="lecPrev" aria-label="上一則">←</button><button type="button" class="go" id="lecNext" aria-label="下一則">→</button><select id="lecPer" aria-label="選擇時期"></select><span class="pos" id="lecPos"></span><button type="button" id="lecChart" aria-pressed="false">看圖表</button><button type="button" id="lecExit">離開講課模式</button></div>
     <div class="hhead"><div><h2 id="hTitle"></h2><p id="hSum"></p></div><button class="chip" id="hClose">← 全部時期</button></div>
     <div class="hkeys" id="hKeys" hidden></div>
     <div class="lc-split wide idle"><div id="lcP"></div><p class="lc-note" id="hNote"></p><div class="ovcard hcard lc-card idle" id="hCard" aria-live="polite"></div></div>
@@ -1212,7 +1238,7 @@ const BG=[
 {id:"elections-2000s",k:"1996–2024",t:"總統選舉票數：從1996到2024",s:"第一次直選之後，每次總統選舉的得票與投票率放在同一張表看。",ys:[1996,2000,2004,2008,2016,2020,2024],html:
  Pp("<b>一句話：</b>1996年起總統由人民直選；這張表只列已有來源的數字，方便比較得票率與投票率，不替任何一次選舉下結論。")+
  T(["年","當選","得票數","得票率","次高","投票率"],[
- ["1996.3.23","李登輝／連戰","5,813,699","約54%","（其他三組得票數，目前未見可引用來源）","76.04%"],
+ ["1996.3.23","李登輝／連戰","5,813,699","約54%","彭明敏／謝長廷 21.13%","76.04%"],
  ["2000.3.18","陳水扁／呂秀蓮","4,977,697","39.30%","宋楚瑜 36.84%","82.69%"],
  ["2004.3.20","陳水扁／呂秀蓮","6,471,970","50.11%","連戰 49.89%","80.28%"],
  ["2008.3.22","馬英九／蕭萬長","7,659,014","58.45%","謝長廷 41.55%","76.33%"],
@@ -1316,7 +1342,7 @@ const PERIODS=[
  {id:"p6",name:"民主化",range:"1987–2000",a:1988,b:2001,sum:"解嚴、國會全面改選、修憲與總統直選，2000 年第一次政黨輪替。",
   keys:["解嚴之後的變化可分三條線看：言論與社會（報禁、農運、鄭南榕、野百合、教改）、國會與選舉（釋字261、終止動員戡亂、立委改選、修憲、直選）、兩岸與外交（機構成立、兩國論）；時間先後不等於因果", "從萬年國會到直選有幾個節點：1990年釋字第261號定退職期限、1991年5月1日終止動員戡亂時期、1992年立委改選、1994年修憲、1996年第一次總統直選；各節點的日期以事件卡的來源為準", "2000年陳水扁以39.30%當選，宋楚瑜36.84%、連戰23.10%；「政黨輪替」是中文常用說法，勝選原因與票源分流的解釋各家不同，見事件卡"]},
  {id:"p7",name:"政黨輪替後",range:"2000–今",a:2001,b:2027,sum:"政黨輪替成為常態，兩岸與國際關係成為核心議題。",
-  keys:["政黨輪替之後，總統選舉的得票與投票率變化很大：2000年陳水扁39.30%當選，2004年50.11%，2008年馬英九58.45%，2016年蔡英文56.12%，2024年賴清德40.05%；完整的表格見專題，2012年的數字目前未見可引用來源", "兩岸往來制度化（小三通、大三通、ECFA）與政治歧見並存：九二共識在不同黨派與北京手上有不同定義，2016年後官方溝通中止，2024年就職演說提出「互不隸屬」；各方說法並列，不下結論", "社會議題進入政治：2014年太陽花運動、2019年同婚專法施行、2025年大罷免；各項的評價與影響分歧，事件卡只記已有來源的事實"]}
+  keys:["政黨輪替之後，總統選舉的得票與投票率變化很大：2000年陳水扁39.30%當選，2004年50.11%，2008年馬英九58.45%，2012年51.60%，2016年蔡英文56.12%，2024年賴清德40.05%；完整的表格見專題「總統選舉票數：從1996到2024」", "兩岸往來制度化（小三通、大三通、ECFA）與政治歧見並存：九二共識在不同黨派與北京手上有不同定義，2016年後官方溝通中止，2024年就職演說提出「互不隸屬」；各方說法並列，不下結論", "社會議題進入政治：2014年太陽花運動、2019年同婚專法施行、2025年大罷免；各項的評價與影響分歧，事件卡只記已有來源的事實"]}
 ];
 const CONF={verified:["✓","已查證"],common:["≈","常見說法"],disputed:["⚑","有爭議"]};
 const H_RAW=[
@@ -4273,7 +4299,7 @@ const H_RAW=[
 "b": "美國與中華人民共和國發表聯合公報。美方稱不尋求執行長期對台軍售政策，對台軍售在質與量上不會超過近年水準，並打算逐步減少；中方稱台灣問題是中國內政。",
 "track": "政治外交",
 "conf": "verified",
-"note": "文字依公報英文本意譯。公報也提到1979年談判中對台軍售問題未獲解決，中方表示建交後會再提。公報發表後美方另有「六項保證」（見相關事件）。 美國國務院史家辦公室說明：公報於1982年8月17日發表，經約八個月艱難談判。美方表示願對未來對台軍售在質與量上設限並逐步減少，但不承諾終止，且把減少軍售與中方維持對台和平態度連結；中方一度要求美方短期內停止軍售，後來放棄要求訂定終止的「確切日期」，強調美方尊重中國主權與逐步減少軍售的承諾，並拒絕就自己的對台政策做出官方承諾。「六項保證」一事，目前未見可引用來源。",
+"note": "文字依公報英文本意譯。公報也提到1979年談判中對台軍售問題未獲解決，中方表示建交後會再提。公報發表後美方另有「六項保證」（見相關事件）。 美國國務院史家辦公室說明：公報於1982年8月17日發表，經約八個月艱難談判。美方表示願對未來對台軍售在質與量上設限並逐步減少，但不承諾終止，且把減少軍售與中方維持對台和平態度連結；中方一度要求美方短期內停止軍售，後來放棄要求訂定終止的「確切日期」，強調美方尊重中國主權與逐步減少軍售的承諾，並拒絕就自己的對台政策做出官方承諾。",
 "rel": [
 "tra-1979",
 "six-assur-1982"
@@ -5283,7 +5309,7 @@ const H_RAW=[
 "note": "以雜誌命名；官方當時的罪名為「知匪不報、為匪宣傳」。"
 }
 ],
-"note": "判刑依陳奎德文章的轉載（中國數字時代轉載，原刊明鏡），Taipei Times 2002年報導另載雷震被判十年、褫奪公權七年，國史館2002年出版三冊雷震案檔案；2019年促進轉型正義委員會公布第四波刑事有罪判決撤銷名單，雷震、傅正、劉子英都在名單上（公視報導）。判決書原件與出獄年份，目前未見可引用來源。《自由中國》1949年11月20日創刊，雷震被捕後停刊；雷震在1954年12月被國民黨開除黨籍。各方評價與判決書原件，目前未見可引用來源。 國家人權記憶庫寫1960年9月4日被捕的是雷震、傅正、馬之驌、劉子英4人；國史館的論文寫10月8日判決雷震有期徒刑10年、褫奪公權7年，劉子英12年，馬之驌原判5年、覆判改感化3年，傅正感化3年；《自由中國》是被內政部依出版法定期停止發行。",
+"note": "判刑依陳奎德文章的轉載（中國數字時代轉載，原刊明鏡），Taipei Times 2002年報導另載雷震被判十年、褫奪公權七年，國史館2002年出版三冊雷震案檔案；2019年促進轉型正義委員會公布第四波刑事有罪判決撤銷名單，雷震、傅正、劉子英都在名單上（公視報導）。《自由中國》1949年11月20日創刊，雷震被捕後停刊；雷震在1954年12月被國民黨開除黨籍。國家人權記憶庫寫1960年9月4日被捕的是雷震、傅正、馬之驌、劉子英4人；國史館的論文寫10月8日判決雷震有期徒刑10年、褫奪公權7年，劉子英12年，馬之驌原判5年、覆判改感化3年，傅正感化3年；《自由中國》是被內政部依出版法定期停止發行。",
 "so": [
 {
 "t": "雷震1979年3月7日病逝，享年83歲（陳奎德文章）。",
@@ -6710,7 +6736,7 @@ const H_RAW=[
 ],
 "so": [
 {
-"t": "1988年1月1日開放報禁、新報紙登記；1988年1月13日蔣經國逝世，李登輝接任總統（中央社年表）；兩者屬下一批「民主化」。",
+"t": "1988年1月1日開放報禁、新報紙登記；1988年1月13日蔣經國逝世，李登輝接任總統（中央社年表）。",
 "k": "d"
 }
 ],
@@ -7573,7 +7599,7 @@ const H_RAW=[
 "b": "1996年3月23日，台灣舉行第一次總統、副總統直接選舉。李登輝、連戰得581萬3,699票，得票率約54%，當選；投票率76.04%。候選人共四組，另有林洋港／郝柏村、陳履安／王清峰、彭明敏／謝長廷。",
 "track": "政權",
 "conf": "verified",
-"note": "當選組的票數與得票率依中央社圖輯；其他三組的得票數，目前未見可引用來源。中選會網站的檔案只有候選人資歷，沒有得票資料，中選會的原始統計，目前未見可引用來源。 臺史所年表寫四組候選人，李登輝、連戰得票率54%，彭明敏、謝長廷21.13%，林洋港、郝柏村14.9%，陳履安、王清峰9.98%；該年表把結果列在3月22日，與投票日3月23日不同，總統府頁面寫85年3月23日。總票數與投票率的官方資料，目前未見可引用來源。",
+"note": "當選組的票數與得票率依中央社圖輯。臺史所年表寫四組候選人，李登輝、連戰得票率54%，彭明敏、謝長廷21.13%，林洋港、郝柏村14.9%，陳履安、王清峰9.98%；該年表把結果列在3月22日，與投票日3月23日不同，總統府頁面寫85年3月23日。",
 "rel": [
 "amend3-1994",
 "missile-mar-1996",
@@ -7737,7 +7763,7 @@ const H_RAW=[
 "note": "數字並列：死亡人數——NOWnews 2,417人、新聞透鏡2,444人、學術PDF 2,455人（另失蹤50人）、Taipei Times 轉載氣象局資料2,456人；規模——氣象局報導7.3，美國地質調查局的地震矩規模7.6至7.7（NOWnews）；震央——集集鎮（新聞透鏡）、氣象局測報中心西南方7公里的魚池鄉（Taipei Times）。房屋全倒、半倒的單位有戶、棟、間之別，不直接相加。 中央氣象署的地震百問寫：1999（民國88）年9月21日1時47分發生南投集集地震，造成2,415人死亡、11,305人重傷，震央在日月潭西方9公里（約北緯23.9度、東經120.8度）。死亡人數以氣象署的2,415人為官方說法，其他來源的2,417、2,444、2,455、2,456等數字並列但不採用。震央有「集集」「魚池鄉」「日月潭西方9公里」等不同說法，因為震央座標與行政區的對應不同。立法院議政博物館的資料記載：總統李登輝在9月25日經行政院會議通過後發布緊急命令，依增修條文第2條第3項，目的是災害救助、災民安置與災後重建，之後送立法院追認。成立重建推動委員會的9月27日日期，以及官方統計的房屋全倒、半倒數字，目前未見可引用來源。",
 "so": [
 {
-"t": "緊急命令1999年9月25日發布、施行至2000年3月24日；《九二一震災重建暫行條例》的公布日，目前未見可引用來源。",
+"t": "緊急命令1999年9月25日發布、施行至2000年3月24日；《九二一震災重建暫行條例》在2000年2月3日公布施行，接續重建工作。",
 "k": "d"
 }
 ],
@@ -7769,6 +7795,10 @@ const H_RAW=[
 {
 "t": "Taipei Times（自由時報轉載）：Memories stirred by quake data",
 "u": "https://news.ltn.com.tw/news/focus/breakingnews/3679213"
+},
+{
+"t": "新新聞 2019：九二一20周年 拭淚．重生",
+"u": "https://www.storm.mg/article/1726211"
 }
 ]
 },
@@ -9219,19 +9249,27 @@ const H_RAW=[
 },
 {
 "y": 1683,
-"md": "8月18日",
+"md": "10月8日",
 "t": "鄭克塽向施琅投降",
 "key": "surrender-1683",
 "s": "鄭克塽降清",
-"b": "1683年，鄭克塽向清朝投降，鄭氏政權結束。Taipei Times 專欄與國防部文章寫8月18日施琅接受鄭克塽的降書；英文維基百科 Kingdom of Tungning 的文首摘要把投降日列為9月5日（第二份降表送抵澎湖），10月5日施琅一行抵達台灣。投降後沒有人被處決，鄭克塽被封為漢軍公、編入八旗，在台的17位明朝宗室被送回大陸。",
+"b": "1683年，鄭克塽向清朝投降，鄭氏政權結束。施琅在農曆八月十三日抵達台灣鹿耳門，鄭克塽在農曆八月十八日薙髮投降，換算西曆約為10月3日與10月8日。投降後沒有人被處決，鄭克塽被封為漢軍公、編入八旗，在台的17位明朝宗室被送回大陸。",
 "track": "政權",
 "conf": "disputed",
-"note": "投降日期有三種寫法並列：8月18日（Taipei Times、國防部）、9月5日（英文維基百科 Kingdom of Tungning 的文首摘要，並寫第二份投降書抵澎湖）、10月（國防部文章的另一段寫鄭克塽10月降清，與同一篇的8月18日不一致）。處置依英文維基百科（Battle of Penghu 與 Kingdom of Tungning 兩篇一致）。西曆與農曆的差異，目前未見可引用來源。",
+"note": "日期容易看錯：許多文章寫「8月18日投降」，那是農曆八月十八日，不是西曆8月18日。判斷依據是：王思治、呂元驄的論文寫施琅農曆八月十三日才抵達鹿耳門；國防部網站的文章前面寫8月18日投降，另一段寫同年10月降清，換算成西曆後兩段才對得起來。西曆日期是依農曆換算，沒有來源直接寫出「10月8日薙髮」。投降其實分好幾步：農曆閏六月初八日先派人到澎湖表示願意投降，七月二十七日交出印信（換算西曆9月17日），八月才在台灣正式受降。英文維基百科 Kingdom of Tungning 把投降日列為9月5日（第二份降表送抵澎湖），並寫施琅一行10月5日抵達台灣。處置依英文維基百科（Battle of Penghu 與 Kingdom of Tungning 兩篇一致）。",
 "rel": [
 "penghu-1683",
 "prefecture-1684"
 ],
 "src": [
+{
+"t": "王思治、呂元驄：施琅與清初統一台灣（愛思想轉載）",
+"u": "https://www.aisixiang.com/data/179956.html"
+},
+{
+"t": "自由時報：1683年 施琅取道澎湖攻台",
+"u": "https://news.ltn.com.tw/news/focus/paper/665441"
+},
 {
 "t": "Taipei Times 2017-08-13：Taiwan in Time（Aug. 14 to Aug. 20）",
 "u": "https://www.taipeitimes.com/News/feat/archives/2017/08/13/2003676424"
@@ -9264,14 +9302,14 @@ const H_RAW=[
 },
 {
 "y": 1684,
-"md": "4月",
+"md": "5月",
 "t": "清朝設台灣府，隸屬福建省",
 "key": "prefecture-1684",
 "s": "設台灣府",
-"b": "1684年4月，台灣正式併入清朝，設台灣府隸屬福建省，下轄臺灣、諸羅、鳳山三縣。",
+"b": "1684年（康熙23年），清朝決定把台灣納入版圖，設台灣府隸屬福建省，下轄臺灣、諸羅、鳳山三縣。《清實錄》把設府的建議記在農曆四月十四日，換算西曆約5月27日。",
 "track": "政權",
 "conf": "common",
-"note": "月份依 Taipei Times（4月14日台灣成為福建省的一部分）與英文維基百科（1684年4月正式併入）；英文維基百科另寫最後的建議於5月27日呈上，之後獲康熙批准，沒有給批准日期，兩者的關係目前未見可引用來源。官方的詔令與地方志原文，目前未見可引用來源。 國史館臺灣文獻館刊載的論文引《（康熙）福建通志》寫「設府一，曰臺灣，屬福建布政司；領縣三」，另引《清實錄》記康熙23年4月14日（農曆，換算約西曆1684年5月27日）蘇拜等上疏請設一府三縣；Taipei Times 的4月14日，可能直接沿用農曆日期，這一點目前未見可引用來源。b 與 md 的「4月」是依英文維基百科的西曆說法。",
+"note": "月份容易看錯：Taipei Times 寫4月14日、英文維基百科寫4月正式併入，但英文維基百科同時寫最後的建議在5月27日呈上。國史館臺灣文獻館刊載的論文引《清實錄》，記康熙23年4月14日（農曆）蘇拜等上疏請設一府三縣，換算西曆正好是5月27日，所以「4月14日」很可能是農曆日期直接照抄。同一篇論文引《（康熙）福建通志》寫「設府一，曰臺灣，屬福建布政司；領縣三」。康熙帝核准的確切日期，目前未見可引用來源。",
 "rel": [
 "surrender-1683",
 "migration-1684",
@@ -10913,7 +10951,7 @@ const THREADS=[
  {ref:"lee:1991:宣布 5 月 1 日終止動員戡亂時期",say:"1991 年終止動員戡亂時期、廢止臨時條款，憲政回到常態。"},
  {ref:"lee:1992:金門、馬祖解嚴",say:"1992 年金門、馬祖結束戰地政務，全台灣都脫離軍事管制。"}
  ],
- note:"這條主線目前串起的是已收錄的內容（台灣史事件加上李登輝線）。威權時期尚未收錄的主軸事件（例如韓戰與美援、雷震案、白色恐怖個案），會在該時期擴充時補入。"},
+ note:"這條主線只串起法律體制的節點；個案（雷震案、孫立人案、白色恐怖）見威權戒嚴期的事件卡與專題。"},
 {id:"strait",title:"從砲聲到談判：台海 1950–2022",sum:"從第七艦隊進入台灣海峽，到幾次砲戰與飛彈演習、美中台的幾份文件、兩岸會談，再到 2022 年的演訓：這條主線只排順序，不把「接著發生」當成因果。",
  steps:[
  {ref:"truman-fleet-1950",say:"1950 年 6 月，美國總統杜魯門宣布第七艦隊防止對台灣的攻擊。"},
@@ -10939,7 +10977,7 @@ const THREADS=[
  {bg:"strait-crises",say:"各次衝突並排比較，見專題。"},
  {bg:"us-roc-prc",say:"幾份美中台文件的性質與文字，見專題。"}
  ],
- note:"這條主線只收已附來源的事件，2000 年之後的兩岸互動（如 2005 反分裂國家法、2008 三通）尚未收錄。"},
+ note:"這條主線以軍事危機與美中台文件為主；2000 年之後的往來（小三通、反分裂國家法、三通、ECFA）見主線「兩岸互動：從小三通到互不隸屬」。"},
 {id:"intl-status",title:"國際地位：從韓戰到美中建交",sum:"1950年第七艦隊進入台灣海峽，到1971年離開聯合國、1979年美國與中華人民共和國建交：條約、和約與聯合國決議怎麼一步步改變中華民國的位置。只排順序，不把「接著發生」當成因果。",
  steps:[
  {ref:"world-korea-1950",say:"1950年6月韓戰爆發。"},
@@ -10971,7 +11009,7 @@ const THREADS=[
  {bg:"land-aid",say:"土地改革與美援的數字與爭議，見專題。"},
  {bg:"growth",say:"1973至1987年的經濟事件並排，見專題。"}
  ],
- note:"這條主線只收已附來源的事件；1987年之後的經濟（例如1990年代的產業外移、金融風暴）將在後續批次補入。"},
+ note:"1987年之後的經濟，見事件卡「亞洲金融風暴」與「台灣成為世界貿易組織會員」。"},
 {id:"constitution",title:"憲政改革：從萬年國會到直選",sum:"從1990年大法官要求資深民代退職，到1991年終止動員戡亂、1992年立委改選、1994年修憲、1996年總統直選與2000年第一次政黨輪替：國家體制怎麼一步步改變。只排順序，不把「接著發生」當成因果。",
  steps:[
  {ref:"temp-provisions-1948",say:"1948年《動員戡亂時期臨時條款》，之後多次修訂延續。"},
@@ -10987,7 +11025,7 @@ const THREADS=[
  {ref:"inaug-2000",say:"2000年5月20日陳水扁就任。"},
  {bg:"election96",say:"1996年選舉的背景，見專題。"}
  ],
- note:"這條主線只收已附來源的事件；國是會議、1991年第一屆國大退職日與1992年修憲等項，因目前未見可引用來源，沒有列入。"},
+ note:"國是會議（1990年6月28日）與1992年第二次修憲，見專題「七次修憲與首次總統直選」的故事導讀。"},
 {id:"exchanges",title:"兩岸互動：從小三通到互不隸屬",sum:"1999年兩國論之後，2000年代開辦小三通與大三通、簽署ECFA，也有反分裂國家法、太陽花、拒絕九二共識與2024年的就職演說：往來制度化與政治歧見同時存在。只排順序，不把「接著發生」當成因果。",
  steps:[
  {ref:"two-state-1999",say:"1999年7月李登輝談「特殊的國與國關係」。"},
@@ -11005,7 +11043,7 @@ const THREADS=[
  {ref:"inaug-2024",say:"2024年5月賴清德就職演說談「互不隸屬」。"},
  {bg:"crossstrait",say:"李登輝時代兩岸關係的背景，見專題。"}
  ],
- note:"這條主線只收已附來源的事件；2012年選舉、2020年之後的疫情與其他兩岸事件，因目前未見可引用來源，沒有列入。"},
+ note:"歷次總統選舉的得票，見專題「總統選舉票數：從1996到2024」。"},
 {id:"roc-to-taiwan",title:"從南京到臺北：中華民國政府怎麼走到台灣",sum:"1912年成立、1927年定都南京、抗戰與內戰，到1949年遷到臺北：把大陸時期的幾個轉折，和台灣同期的統治政權接在一起看。只排順序，不把「接著發生」當成因果。",
  steps:[
  {ref:"wuchang-1911",say:"1911年10月武昌起義。"},
@@ -11029,7 +11067,7 @@ const THREADS=[
 {id:"qing-turn",title:"從府到省：清領台灣的制度轉折",sum:"1683年鄭氏降清、1684年設府，到十九世紀後期牡丹社事件、清法戰爭與1885至1887年建省：清朝怎麼治理台灣、又在什麼時候改變。只排順序，不把「接著發生」當成因果。",
  steps:[
  {ref:"penghu-1683",say:"1683年7月澎湖海戰。"},
- {ref:"surrender-1683",say:"1683年鄭克塽向清朝投降；日期有8月18日與9月5日兩種寫法。"},
+ {ref:"surrender-1683",say:"1683年鄭克塽向清朝投降；常見的「8月18日」是農曆，換算西曆約10月8日。"},
  {ref:"prefecture-1684",say:"1684年設台灣府，隸屬福建省。"},
  {ref:"migration-1684",say:"入台要許可、不准攜眷，家眷政策反覆到1788年。"},
  {ref:"zhu-1721",say:"1721年朱一貴事件。"},
@@ -11043,7 +11081,7 @@ const THREADS=[
  {ref:"railway-1891",say:"1891年基隆至台北鐵路通車。"},
  {bg:"migration",say:"清領時期的移民背景，見專題。"}
  ],
- note:"這條主線只收已附來源的事件；戴潮春事件、安平、打狗的開港年份、清賦等，因目前未見可引用來源，沒有列入。"},
+ note:"戴潮春事件（1862年）見專題「唐山過台灣」的故事導讀。"},
 {id:"voc-to-tungning",title:"從荷西到鄭氏：誰在台灣建立據點",sum:"荷蘭與西班牙先後在台灣設據點，1642年荷蘭獨占，1661至1662年鄭成功接手，一直到1683年清軍攻下澎湖。只排順序，不把「接著發生」當成因果。",
  steps:[
  {ref:"voc-1624",say:"1624年荷蘭撤出澎湖，改在大員設據點。"},
@@ -17041,7 +17079,7 @@ secs:[
 鄭氏政權後來由鄭經治理約 19 年（1662–1681 年），英文維基百科寫他維持明朝式的行政、使用永曆年號，並提倡儒家教育；英文維基百科寫，鄭氏方面拒絕了清朝要求剃髮的條件，轉而尋求類似朝鮮的藩屬安排，談判沒有成功。
 
 人口與開墾方面，英文維基百科寫鄭氏時期人口約 14 萬（1662 年）到約 20 萬（1683 年），耕地從 1660 年的約 12,500 公頃增加到 1684 年初的約 43,700 公頃；軍隊平時屯田，原荷蘭人的土地被接管。這些數字是該條目的估計，其他資料可能有不同說法。`},
-{h:"1683–1895：清朝，大規模移民的時代", t:`1683 年，鄭氏的故事走到終點。清朝水師提督施琅率軍出征，**7 月在澎湖海戰擊敗鄭軍**。英文維基百科寫清軍 238 艘船、21,000 人，鄭軍 200 多艘船、約 20,000 人，鄭軍約 12,000 人死亡（見[[h:澎湖海戰：清軍擊敗鄭軍|澎湖海戰]]）。鄭克塽投降的日期，各來源不同：Taipei Times 與國防部文章寫 8 月 18 日施琅接受降書，英文維基百科寫 9 月 5 日第二份降表送抵澎湖（見[[h:鄭克塽向施琅投降|鄭克塽向施琅投降]]）。投降後沒有人被處決，鄭克塽被封為漢軍公、編入八旗，在台的 17 位明朝宗室被送回大陸。
+{h:"1683–1895：清朝，大規模移民的時代", t:`1683 年，鄭氏的故事走到終點。清朝水師提督施琅率軍出征，**7 月在澎湖海戰擊敗鄭軍**。英文維基百科寫清軍 238 艘船、21,000 人，鄭軍 200 多艘船、約 20,000 人，鄭軍約 12,000 人死亡（見[[h:澎湖海戰：清軍擊敗鄭軍|澎湖海戰]]）。鄭克塽投降的日期很容易看錯：許多文章寫的「8 月 18 日」是農曆，換算西曆約 10 月 8 日；英文維基百科則取 9 月 5 日第二份降表送抵澎湖那一天（見[[h:鄭克塽向施琅投降|鄭克塽向施琅投降]]）。投降後沒有人被處決，鄭克塽被封為漢軍公、編入八旗，在台的 17 位明朝宗室被送回大陸。
 
 接下來，清朝內部出現了一個值得學生想一想的問題：**要不要保留台灣？** 英文維基百科寫，有官員提議把台灣居民遷回大陸、放棄這座島，施琅反對，認為防守只需要一萬兵力。1684 年，清朝設台灣府，隸屬福建省，下轄台灣、諸羅、鳳山三縣（見[[h:清朝設台灣府，隸屬福建省|清朝設台灣府]]）。
 
@@ -19363,13 +19401,29 @@ function setView(v,push=true){downHint(null);if(v!=="history"&&document.body.cla
   state.view=v;
   document.querySelectorAll(".tab").forEach(t=>{t.setAttribute("aria-selected",t.dataset.view===v);if(t.dataset.view===v)t.scrollIntoView({block:"nearest",inline:"center"})});
   VIEWS.forEach(x=>$("#v-"+x).hidden=x!==v);$("#v-timeline").hidden=v!=="overview";
-  if(push&&location.hash!=="#"+v)history.replaceState(null,"","#"+v);
+  if(v!=="background")state.topic=null;syncUrl();
   if(v==="history")state.hback=null;
   refreshPill();
   if(v==="history"){renderHistory();renderThreads()}else if(v==="overview"){renderOv();render()}else if(v==="people")renderPeople();else if(v==="background")renderBg();else if(v==="quiz"){newDeck();renderQuiz()}
 }
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{state.from=null;setView(t.dataset.view);window.scrollTo({top:0})});
 addEventListener("hashchange",()=>route());
+/* 每則事件、人物、時期、專題都有自己的網址（#event-… #person-… #period-… #topic-…），可直接傳給別人。
+   換分頁、時期、人物時新增一筆瀏覽紀錄（上一頁可返回）；同一時期內連續點事件只更新網址，不堆紀錄。 */
+const SITE="https://zlo-25.github.io/TWN-history/";
+let urlT=0,urlKeep=true,urlCat="";
+function urlNow(){const v=state.view;
+  if(rdCur)return["story-"+rdCur.id,"story"];
+  if(v==="history"&&state.hp){const h=state.hsel&&H.find(x=>x.id===state.hsel);return[h?"event-"+h.key:"period-"+state.hp,"history/"+state.hp]}
+  if(v==="people"&&state.person)return["person-"+state.person,"people"];
+  if(v==="background"&&state.topic)return["topic-"+state.topic,"background"];
+  return[v,v]}
+function syncUrl(keep){if(keep)urlKeep=true;clearTimeout(urlT);urlT=setTimeout(()=>{const [h,cat]=urlNow();
+  if(location.hash!=="#"+h)history[urlKeep||cat===urlCat?"replaceState":"pushState"](null,"","#"+h);urlCat=cat;urlKeep=false},0)}
+function shareBtn(h){return `<button type="button" class="share" data-share="${esc(h)}">🔗 複製連結</button>`}
+function wireShare(root){root.querySelectorAll("[data-share]").forEach(b=>b.onclick=()=>{const u=SITE+"#"+b.dataset.share,ok=()=>{b.textContent="✓ 已複製，可以貼給別人"};
+  const old=()=>{const t=document.createElement("textarea");t.value=u;t.style.cssText="position:fixed;opacity:0";document.body.append(t);t.select();let r=false;try{r=document.execCommand("copy")}catch(e){}t.remove();if(r)ok();else b.textContent=u};
+  if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(u).then(ok,old);else old()})}
 
 /* ---------- 年表 ---------- */
 const strip=$("#erasStrip");
@@ -19454,7 +19508,7 @@ const STEPS3=[
  ["1986","3–9月","政治革新小組與民進黨","研擬國會改選、解嚴、開放黨禁。9 月民進黨成立，蔣經國指示冷靜處理。"],
  ["1987","7月15日","解嚴","本島結束 38 年戒嚴。動員戡亂、臨時條款與萬年國會仍在，留給李登輝。"]];
 steps($("#steps1"),STEPS1);steps($("#steps2"),STEPS2);steps($("#steps3"),STEPS3);
-function gotoBg(id){bgOpen.add(id);state.qbg="";$("#qbg").value="";setView("background");const dd=document.getElementById("bg-"+id);if(dd){dd.open=true;dd.scrollIntoView({block:"start"})}}
+function gotoBg(id){bgOpen.add(id);state.qbg="";$("#qbg").value="";setView("background");state.topic=id;syncUrl();const dd=document.getElementById("bg-"+id);if(dd){dd.open=true;dd.scrollIntoView({block:"start"})}}
 document.querySelectorAll("#v-relay [data-bg]").forEach(b=>b.onclick=()=>gotoBg(b.dataset.bg));
 
 /* ---------- 政治手腕 ---------- */
@@ -19506,7 +19560,7 @@ function renderQuiz(){
   if(e.h){const cf={verified:"各來源一致",common:"常見說法",disputed:"有爭議"}[e.conf]||"";
     box.innerHTML=bar+`<div class="q-k">第 ${qi+1} / ${total} 張 · 先想：發生在哪一年？為什麼重要？</div>
     <div class="q-front">${esc(e.t.replace(/[（(]\d{3,4}(?:[–-]\d{3,4})?[）)]/g,"").replace(/\d{3,4}(?:[–-]\d{3,4})?年(?:至\d{3,4}年)?/g,""))}</div><div class="q-hint">${esc(pOfH(e).name)}</div>
-    <div class="q-back" ${shown?"":"hidden"}><div class="yr">${e.y}${e.md?" · "+esc(e.md):""}</div><p>${esc(e.b)}</p>${e.note?`<p class="why"><b>歧見或補充：</b>${esc(e.note)}</p>`:""}${cf?`<p class="why"><b>可信度：</b>${cf}</p>`:""}<p class="why"><button class="chip" id="qgo">到事件卡看來源</button></p></div>
+    <div class="q-back" ${shown?"":"hidden"}><div class="yr">${e.y}${e.md?" · "+esc(e.md):""}</div><p>${esc(e.b)}</p>${e.note?`<p class="why"><b>歧見或補充：</b>${esc(e.tip||e.note)}</p>`:""}${cf?`<p class="why"><b>可信度：</b>${cf}</p>`:""}<p class="why"><button class="chip" id="qgo">到事件卡看來源</button></p></div>
     <div class="q-act">${shown?`<button class="pri" id="ok">記得<kbd>1</kbd></button><button id="no">還要再看<kbd>2</kbd></button>`:`<button class="pri" id="flip">翻開答案<kbd>空白鍵</kbd></button><button id="skip">跳過<kbd>→</kbd></button>`}</div>
     <div class="score">記得 ${score.ok} · 再看 ${score.no}</div>`;
     if(shown){$("#ok").onclick=()=>{score.ok++;next()};$("#no").onclick=()=>{score.no++;deck.push(e);next()};$("#qgo").onclick=()=>{setView("history");hallOpen(pOfH(e).id,e.id)}}
@@ -19736,7 +19790,7 @@ const HALL_BARS=[
  [1912,1928,"北洋政府",1,0,"同期中國大陸：北洋政府（北京）1912–1928，起訖為常見定義（也有 1913 起算、1928 年 6 月或 12 月結束等說法），詳見事件卡"],[1925,1948,"國民政府",2,0,"同期中國大陸：國民政府 1925–1948（1925 廣州成立，1927 起設於南京；1948 行憲後改組為總統府）。1925–1928 與北京的北洋政府並立"],[1948,1949.9,"行憲後政府",2,0,"1948 年 5 月起行憲後的中華民國政府仍在大陸執政，至 1949 年底遷設臺北"],[1949,2027,"中華人民共和國（中國大陸）",1,0,"1949 年起中國大陸的政府"]];
 const GOV_BARS=["荷蘭","西班牙","鄭氏","清朝","日本","中華民國"];
 let lcAll=null,lcP=null;
-function hallOpen(pid,sel,browse){state.hp=pid;state.hsel=sel||null;renderHistory();if(browse){const p=PERIODS.find(x=>x.id===pid);downHint($("#hPanel"),"已打開「"+(p?p.name:"")+"」，在下方");return}setTimeout(()=>$("#hPanel").scrollIntoView({block:"start",behavior:"smooth"}),50)}
+function hallOpen(pid,sel,browse){state.hp=pid;state.hsel=sel||null;syncUrl();renderHistory();if(browse){const p=PERIODS.find(x=>x.id===pid);downHint($("#hPanel"),"已打開「"+(p?p.name:"")+"」，在下方");return}setTimeout(()=>$("#hPanel").scrollIntoView({block:"start",behavior:"smooth"}),50)}
 const hItem=h=>({key:h.id,y:h.y,md:h.md,lab:h.s||h.t.slice(0,8),conf:h.conf,title:h.y+(h.md?" "+h.md:"")+"　"+h.t,full:h.t});
 const lItem=e=>({key:"e"+e.id,y:e.y,md:e.md,lab:leeShort(e),title:e.y+(e.md?" "+e.md:"")+"　"+e.t+"（李登輝線）",full:e.t});
 function barsIn(a,b,gov,click){return HALL_BARS.filter(x=>GOV_BARS.includes(x[2])===gov&&x[1]>a&&x[0]<b).map(([xa,xb,n,,,tip])=>({a:Math.max(a,xa),b:Math.min(b,xb),label:n,title:tip,soft:!gov||n==="西班牙",list:gov&&xa>=a,click}))}
@@ -19757,9 +19811,9 @@ function renderHistory(){
   const box=$("#hBlocks");
   box.innerHTML=PERIODS.map(p=>{const n=H.filter(h=>pOfH(h)===p&&h.ctx!=="世界").length,w=H.filter(h=>pOfH(h)===p&&h.ctx==="世界").length,m=leeInPeriod(p).length;
     return `<button class="hb" data-p="${p.id}" aria-pressed="${state.hp===p.id}"><b>${p.name}</b><span>${p.range}</span><small>${p.sum}</small><em>${n?n+" 則台灣史事件":"事件待擴充"}${w?" · 同期世界 "+w+" 則":""}${m?" · 李登輝線 "+m+" 則":""}</em></button>`}).join("");
-  box.querySelectorAll(".hb").forEach(b=>b.onclick=()=>{state.hp=state.hp===b.dataset.p?null:b.dataset.p;state.hsel=null;renderHistory();if(state.hp){const p=PERIODS.find(x=>x.id===state.hp);downHint($("#hPanel"),"已打開「"+p.name+"」，在下方")}else downHint(null)});
+  box.querySelectorAll(".hb").forEach(b=>b.onclick=()=>{state.hp=state.hp===b.dataset.p?null:b.dataset.p;state.hsel=null;syncUrl();renderHistory();if(state.hp){const p=PERIODS.find(x=>x.id===state.hp);downHint($("#hPanel"),"已打開「"+p.name+"」，在下方")}else downHint(null)});
   renderHall();hPanel()}
-$("#hClose").onclick=()=>{if(document.body.classList.contains("lecture"))setLecture(false);state.hp=null;state.hsel=null;cardOpen($("#hCard"),false);renderHistory();window.scrollTo({top:0})};
+$("#hClose").onclick=()=>{if(document.body.classList.contains("lecture"))setLecture(false);state.hp=null;state.hsel=null;syncUrl();cardOpen($("#hCard"),false);renderHistory();window.scrollTo({top:0})};
 function pData(){
   const p=PERIODS.find(x=>x.id===state.hp),a=p.id==="p0"?p.a:Math.max(p.a,1624),b=p.b;
   const hs=H.filter(h=>pOfH(h)===p),es=leeInPeriod(p);
@@ -19777,15 +19831,15 @@ function hPanel(){
   const p=PERIODS.find(x=>x.id===state.hp);$("#hPanel").hidden=!p;if(!p){cardOpen($("#hCard"),false);return}
   $("#hTitle").textContent=p.name+"　"+p.range;$("#hSum").textContent=p.sum;
   const kb=$("#hKeys");kb.hidden=!(p.keys&&p.keys.length);kb.innerHTML=p.keys?`<h3>這個時期要記住的 3 件事</h3><ol>${p.keys.map(k=>`<li>${esc(k)}</li>`).join("")}</ol>`:"";
-  {const ps=periodStories(p);let sb=$("#hStories");if(!sb){sb=document.createElement("div");sb.id="hStories";sb.className="hstories";kb.after(sb)}
-   sb.hidden=!ps.length;sb.innerHTML=ps.length?`<b>📖 這個時期的故事</b>${ps.map(s=>`<button type="button" data-story="${s.id}">${esc(s.b.t)}<em>${s.min} 分</em></button>`).join("")}`:"";wireStory(sb)}
+  {const stBtn=s=>`<button type="button" data-story="${s.id}">${esc(s.b.t)}<em>${s.min} 分</em></button>`;const ps=periodStories(p);let sb=$("#hStories");if(!sb){sb=document.createElement("div");sb.id="hStories";sb.className="hstories";kb.after(sb)}
+   sb.hidden=!ps.length;sb.innerHTML=ps.length?`<b>📖 這個時期的故事</b>${ps.slice(0,3).map(stBtn).join("")}${ps.length>3?`<details><summary>還有 ${ps.length-3} 篇</summary><div class="more">${ps.slice(3).map(stBtn).join("")}</div></details>`:""}`:"";wireStory(sb)}
   const hs=H.filter(h=>pOfH(h)===p),es=leeInPeriod(p);
   if(!lcP)lcP=lcMake($("#lcP"),{label:"時期事件軌道",list:true,data:pData,onSelect:k=>hSelect(k,true)});
   if(!hs.length&&!es.length){$("#lcP").hidden=true;$("#hNote").textContent="這個時期的事件還沒有補完，之後會依同樣格式（中性陳述、各方稱謂、來源與可信度）逐批擴充。";cardIdle($("#hCard"),null,true);cardOpen($("#hCard"),false);return}
   $("#lcP").hidden=false;
   lcP.z=1;lcP.sel=state.hsel;lcRender(lcP);if(state.hsel)lcSel(lcP,state.hsel,true);
-  hCard();cardOpen($("#hCard"),!!state.hsel)}
-function hSelect(k,reveal){state.hsel=k;if(lcP)lcSel(lcP,k,reveal);hCard();cardOpen($("#hCard"),true);if(reveal)cardReveal($("#hCard"))}
+  hCard();cardOpen($("#hCard"),!!state.hsel);lecBar()}
+function hSelect(k,reveal){state.hsel=k;syncUrl();if(lcP)lcSel(lcP,k,reveal);hCard();cardOpen($("#hCard"),true);lecBar();if(document.body.classList.contains("lecture"))window.scrollTo({top:0});else if(reveal)cardReveal($("#hCard"))}
 const H_NOTE='點圖上的事件，看中性陳述、各方稱謂、來源與可信度<span class="lc-wonly">；「+N」點一下放大，鍵盤左右鍵可逐則瀏覽</span>。';
 function hCard(){
   const c=$("#hCard"),k=state.hsel;
@@ -19817,11 +19871,12 @@ function hCard(){
   c.innerHTML=`${cardClose()}<div class="d">${h.y}${h.md?" · "+h.md:""}${eraYear(h.y)&&!h.ctx?" · "+eraYear(h.y):""} <span class="badge ${h.conf}" title="可信度">${cf[0]} ${cf[1]}</span>${topicH}</div><h3>${esc(h.t)}</h3><p>${esc(h.b)}</p>
   ${ctxNote?`<p class="hnote"><span class="hl">同期背景</span>${ctxNote.replace(/^(🌐|🌏) 同期(世界|背景)：/,"")}</p>`:""}
   ${causes(h.why,"前因")}${causes(h.so,"影響")}${hasC?`<p class="kindnote">「直接」＝有文件或當事人行動可證；「學者解釋」＝研究者的詮釋，各家說法可能不同。</p>`:""}
-  ${h.note?`<p class="hnote${h.conf==="disputed"?" disp":""}"><span class="hl">${h.conf==="disputed"?"⚑ 各方說法不同":"補充說明"}</span>${esc(h.note)}</p>`:""}
+  ${h.tip||h.note?`<p class="hnote${h.conf==="disputed"?" disp":""}"><span class="hl">${h.conf==="disputed"?"⚑ 各方說法不同":"補充說明"}</span>${esc(h.tip||h.note)}</p>`:""}
+  ${h.tip&&h.note?`<details class="vnote"><summary>查證細節：各來源怎麼寫</summary><p>${esc(h.note)}</p></details>`:""}
   ${(h.aliases||[]).length?`<details class="alias"><summary>各方稱謂</summary><ul>${h.aliases.map(a=>`<li><b>${esc(a.term)}</b>：${esc(a.note)}</li>`).join("")}</ul></details>`:""}
   ${relHtml}${whoHtml}${thHtml}
   ${(h.src||[]).length?`<p class="src">來源：${h.src.map(s=>`<a href="${esc(s.u)}" target="_blank" rel="noopener noreferrer">${esc(s.t)}</a>`).join("、")}</p>`:`<p class="src">來源：待補</p>`}
-  <div class="act">${h.bg&&BG.find(g=>g.id===h.bg)?`<button class="pri" data-bg="${h.bg}">背景：${esc(BG.find(g=>g.id===h.bg).t)} →</button>`:""}${h.bg&&storyOf(h.bg)?`<button data-story="${h.bg}">📖 故事導讀（${storyOf(h.bg).min} 分）</button>`:""}${showLee?`<button id="hLeeNear">李登輝視角：${esc(leeShort(near))}（${near.y}）→</button>`:""}</div>${nav}`;wire();
+  <div class="act">${h.bg&&BG.find(g=>g.id===h.bg)?`<button class="pri" data-bg="${h.bg}">背景：${esc(BG.find(g=>g.id===h.bg).t)} →</button>`:""}${h.bg&&storyOf(h.bg)?`<button data-story="${h.bg}">📖 故事導讀（${storyOf(h.bg).min} 分）</button>`:""}${showLee?`<button id="hLeeNear">李登輝視角：${esc(leeShort(near))}（${near.y}）→</button>`:""}${h.key?shareBtn("event-"+h.key):""}</div>${nav}`;wire();wireShare(c);
   c.querySelectorAll("[data-bg]").forEach(b=>b.onclick=()=>{cardOpen(c,false);state.hback={pid:state.hp,sel:k};gotoBg(b.dataset.bg)});
   wireStory(c);
   c.querySelectorAll("[data-rel]").forEach(b=>b.onclick=()=>gotoH(HK[b.dataset.rel]));
@@ -19854,7 +19909,7 @@ function eventsOfPerson(id){return H.filter(h=>(h.who||[]).includes(id)).sort((a
 function renderPeople(){
   const list=PEOPLE.slice().sort((a,b)=>(parseInt(a.years.replace(/[^\d]/g,"").slice(0,4))||0)-(parseInt(b.years.replace(/[^\d]/g,"").slice(0,4))||0));
   $("#pGrid").innerHTML=list.map(p=>`<button class="pb" data-p="${p.id}" aria-pressed="${state.person===p.id}"><b>${esc(p.name)}</b><span>${esc(p.years)}　${esc(p.role)}</span><small>${esc(p.one)}</small></button>`).join("");
-  $("#pGrid").querySelectorAll(".pb").forEach(b=>b.onclick=()=>{state.person=state.person===b.dataset.p?null:b.dataset.p;renderPeople();if(state.person){const n=$("#pCard h3");downHint($("#pCard"),"人物卡在下方"+(n&&n.firstChild?"："+n.firstChild.textContent.trim():""))}else downHint(null)});
+  $("#pGrid").querySelectorAll(".pb").forEach(b=>b.onclick=()=>{state.person=state.person===b.dataset.p?null:b.dataset.p;syncUrl();renderPeople();if(state.person){const n=$("#pCard h3");downHint($("#pCard"),"人物卡在下方"+(n&&n.firstChild?"："+n.firstChild.textContent.trim():""))}else downHint(null)});
   const p=PK[state.person],box=$("#pCard");box.hidden=!p;if(!p)return;
   const evs=eventsOfPerson(p.id);
   box.innerHTML=`<h3>${esc(p.name)}<small>${esc(p.years)}</small></h3><p class="role">${esc(p.role)}</p><p class="one">${esc(p.one)}</p>
@@ -19862,33 +19917,61 @@ function renderPeople(){
   ${evs.length?`<h4>參與的事件</h4><div class="rowr">${evs.map(h=>`<button data-h="${h.id}">${h.y} ${esc(h.s||h.t.slice(0,8))}</button>`).join("")}</div>`:""}
   ${(p.views||[]).length?`<h4>各方評價</h4><ul class="views">${p.views.map(v=>`<li><b>${esc(v.who)}</b>：${esc(v.t)}</li>`).join("")}</ul>`:""}
   ${(p.kin||[]).map(k=>PK[k]).filter(Boolean).length?`<h4>相關人物</h4><div class="rowr">${p.kin.map(k=>PK[k]).filter(Boolean).map(q=>`<button class="who" data-k="${q.id}">${esc(q.name)}</button>`).join("")}</div>`:""}
-  ${(p.src||[]).length?`<p class="src">來源：${p.src.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a>`).join("、")}</p>`:""}`;
+  ${(p.src||[]).length?`<p class="src">來源：${p.src.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a>`).join("、")}</p>`:""}<div class="act">${shareBtn("person-"+p.id)}</div>`;wireShare(box);
   box.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{const h=H.find(x=>x.id===b.dataset.h),pid=p.id;setView("history");hallOpen(pOfH(h).id,h.id);state.hback={person:pid};refreshPill();});
-  box.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{state.person=b.dataset.k;renderPeople();$("#pCard").scrollIntoView({block:"start",behavior:"smooth"})});
+  box.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{state.person=b.dataset.k;syncUrl();renderPeople();$("#pCard").scrollIntoView({block:"start",behavior:"smooth"})});
 }
 
 
 /* ---------- 全站搜尋、學習路徑、講課模式 ---------- */
-function siteSearch(q){q=q.trim().toLowerCase();if(!q)return[];const out=[];
-  H.forEach(h=>{if((h.t+" "+h.b+" "+(h.note||"")+" "+h.y).toLowerCase().includes(q))out.push({k:"事件",lab:h.y+"　"+h.t,go:()=>{setView("history");hallOpen(pOfH(h).id,h.id)}})});
-  PEOPLE.forEach(p=>{if((p.name+" "+p.role+" "+p.one).toLowerCase().includes(q))out.push({k:"人物",lab:p.name+"　"+p.role,go:()=>{state.person=p.id;setView("people")}})});
-  BG.forEach(g=>{if((g.t+" "+g.s).toLowerCase().includes(q))out.push({k:"專題",lab:g.t,go:()=>gotoBg(g.id)})});
-  THREADS.forEach(x=>{if((x.title+" "+x.sum).toLowerCase().includes(q))out.push({k:"主線",lab:x.title,go:()=>openThread(x.id)})});
-  E.forEach(e=>{if((e.t+" "+e.b+" "+e.y).toLowerCase().includes(q))out.push({k:"李登輝線",lab:e.y+"　"+e.t,go:()=>gotoEvent(e.id)})});
-  return out}
+// 同一件事的不同寫法：輸入其中一個，其他寫法也一起找
+const SYN=[["二二八","228","2.28"],["九二一","921"],["六四","天安門事件"],["八二三","823"],["四六事件","46事件"],["蔣中正","蔣介石"],["孫文","孫中山","孫逸仙"],["中美斷交","台美斷交","美國宣布與中華人民共和國建交"],["國姓爺","鄭成功"],["日治","日據"],["光復","受降"],["遷台","遷臺北","播遷"],["馬關條約","下關條約"],["退出聯合國","2758"],["新臺幣","四萬換一塊"],["解嚴","解除戒嚴"],["太陽花","318學運"],["同婚","同性婚姻"],["台積電","tsmc","積體電路製造"],["新冠","covid","武漢肺炎"],["美麗島事件","高雄事件"],["古寧頭","金門戰役"],["移工","外勞"],["新住民","外籍配偶"],["農村復興","農復會"]];
+const nrm=t=>String(t).toLowerCase().replace(/臺/g,"台").replace(/[\s　]+/g," ");
+const plain=t=>String(t).replace(/<[^>]+>/g," ").replace(/\[\[(?:p|h|bg):[^|\]]+\|([^\]]+)\]\]/g,"$1").replace(/\[\[[^\]]*\]\]/g,"").replace(/[*`]/g,"");
+let IDX=null;
+function siteIndex(){if(IDX)return IDX;const L=[];const add=(k,lab,ti,mid,body,go,y)=>L.push({k,lab,y,go,ti:nrm(ti),mid:nrm(mid),body:nrm(body),raw:plain(body)});
+  H.forEach(h=>add("事件",h.y+"　"+h.t,h.t+" "+(h.s||""),(h.aliases||[]).map(a=>a.term).join(" "),[h.b,h.tip||"",...(h.why||[]).concat(h.so||[]).map(x=>x.t),h.note||""].join(" "),()=>{setView("history");hallOpen(pOfH(h).id,h.id)},h.y));
+  PEOPLE.forEach(p=>add("人物",p.name+"　"+p.role,p.name,p.role+" "+p.one,(p.did||[]).concat((p.views||[]).map(v=>v.t)).join(" "),()=>{state.person=p.id;setView("people");setTimeout(()=>$("#pCard").scrollIntoView({block:"start"}),30)}));
+  BG.forEach(g=>add("專題",g.t,g.t,g.s,plain(g.html),()=>gotoBg(g.id)));
+  STO.forEach(s=>add("故事",s.b.t+"（約 "+s.min+" 分鐘）",s.b.t,s.cast.map(c=>c.name).join(" "),[s.lead,...s.secs.map(x=>x.h+" "+x.t),...s.keep].map(plain).join(" "),()=>openStory(s.id)));
+  THREADS.forEach(x=>add("主線",x.title,x.title,x.sum,"",()=>openThread(x.id)));
+  E.forEach(e=>add("李登輝線",e.y+"　"+e.t,e.t,e.tags.join(" "),e.b+" "+e.w,()=>gotoEvent(e.id),e.y));
+  return IDX=L}
+function siteSearch(q){q=nrm(q).trim();if(!q)return[];
+  const g=SYN.find(a=>a.some(x=>nrm(x)===q)),terms=[q,...(g||[]).map(nrm).filter(x=>x!==q)];
+  // 純數字不比對到更長數字的一部分（921 不會找到 1921）
+  const tests=terms.map(t=>/^[\d.]+$/.test(t)?new RegExp("(?<!\\d)"+t.replace(/\./g,"\\.")+"(?!\\d)"):{test:x=>x.includes(t),exec:x=>{const i=x.indexOf(t);return i<0?null:{index:i,0:t}}});
+  const any=t=>tests.some(r=>r.test(t)),yr=/^\d{4}$/.test(q)?+q:0,out=[];
+  siteIndex().forEach((x,i)=>{let sc=0;
+    if(yr&&x.y===yr)sc=100;else if(terms.includes(x.ti)||(x.k==="人物"&&terms.some(t=>x.ti===t)))sc=95;else if(any(x.ti))sc=80;else if(any(x.mid))sc=50;else if(any(x.body))sc=20;
+    if(!sc)return;
+    let sn="";if(sc===20){for(const r of tests){const m=r.exec(nrm(x.raw));if(m){const a=Math.max(0,m.index-18),t=nrm(x.raw);sn=(a?"…":"")+esc(t.slice(a,m.index))+"<mark>"+esc(m[0])+"</mark>"+esc(t.slice(m.index+m[0].length,m.index+m[0].length+34))+"…";break}}}
+    out.push({...x,sc:sc+({事件:4,人物:5,專題:3,故事:3,主線:2,李登輝線:0}[x.k]||0),i,sn})});
+  return out.sort((a,b)=>b.sc-a.sc||a.i-b.i)}
 function renderSearch(){const q=$("#hs").value,box=$("#hsRes");if(!q.trim()){box.hidden=true;return}
   const r=siteSearch(q),shown=r.slice(0,40);box.hidden=false;
-  box.innerHTML=shown.length?shown.map((x,i)=>`<button data-i="${i}"><span class="hk">${x.k}</span><span>${esc(x.lab)}</span></button>`).join("")+(r.length>40?`<div class="hn">還有 ${r.length-40} 筆，請輸入更精確的關鍵字。</div>`:""):`<div class="hn">沒有符合的結果。</div>`;
+  box.innerHTML=shown.length?shown.map((x,i)=>`<button data-i="${i}"><span class="hk">${x.k}</span><span>${esc(x.lab)}${x.sn?`<small>${x.sn}</small>`:""}</span></button>`).join("")+(r.length>40?`<div class="hn">還有 ${r.length-40} 筆，請輸入更精確的關鍵字。</div>`:""):`<div class="hn">沒有符合的結果。可以換個寫法，或只輸入人名、年份。</div>`;
   box.querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=shown[+b.dataset.i];box.hidden=true;x.go()})}
 $("#hs").oninput=renderSearch;
 $("#goPath30").onclick=()=>openThread("path30");
 $("#goPath180").onclick=()=>openThread("path180");
-function setLecture(on){document.body.classList.toggle("lecture",on);$("#lectureBtn").setAttribute("aria-pressed",on);$("#lectureBtn .pt").textContent=on?"離開講課模式":"講課模式";
-  if(on&&!state.hp){const p=PERIODS.find(x=>H.some(h=>pOfH(h)===x))||PERIODS[0];hallOpen(p.id,H.find(h=>pOfH(h)===p).id)}
-  if(!on)window.scrollTo({top:0})}
-$("#lectureBtn").onclick=()=>setLecture(!document.body.classList.contains("lecture"));
-addEventListener("keydown",ev=>{if(!document.body.classList.contains("lecture")||state.view!=="history"||!state.hp||/INPUT|TEXTAREA/.test(document.activeElement.tagName)||(document.activeElement.closest&&document.activeElement.closest(".lc-svg")))return;
-  if(ev.key==="ArrowRight"){ev.preventDefault();lcStep(lcP,1)}else if(ev.key==="ArrowLeft"){ev.preventDefault();lcStep(lcP,-1)}else if(ev.key==="Escape")setLecture(false)});
+const lecOn=()=>document.body.classList.contains("lecture");
+function setLecture(on){document.body.classList.toggle("lecture",on);if(!on)document.body.classList.remove("lec-chart");$("#lectureBtn").setAttribute("aria-pressed",on);$("#lectureBtn .pt").textContent=on?"離開講課模式":"講課模式";$("#lecChart").setAttribute("aria-pressed","false");$("#lecChart").textContent="看圖表";
+  if(on){downHint(null);if(!state.hp)hallOpen(PERIODS[0].id);if(!state.hsel&&lcP&&lcP.order.length)hSelect(lcP.order[0].key);lecBar();clearTimeout(lecT);lecT=setTimeout(()=>window.scrollTo({top:0}),60)}
+  else{cardOpen($("#hCard"),!!state.hsel);window.scrollTo({top:0})}}
+let lecT=0;
+function lecBar(){if(!lecOn()||!lcP)return;const i=lcP.order.findIndex(it=>it.key===state.hsel);$("#lecPer").value=state.hp;$("#lecPos").textContent=`第 ${i+1} / ${lcP.order.length} 則`}
+function lecPeriod(id,last){state.hp=id;state.hsel=null;renderHistory();const o=lcP.order;if(o.length)hSelect(o[last?o.length-1:0].key)}
+// 講到這個時期的最後一則，再按就接到下一個時期
+function lecStep(d){if(!lcP)return;const o=lcP.order,i=o.findIndex(it=>it.key===state.hsel),n=i+d;if(i>=0&&n>=0&&n<o.length)return lcStep(lcP,d);
+  const p=PERIODS[PERIODS.findIndex(x=>x.id===state.hp)+d];if(p)lecPeriod(p.id,d<0)}
+$("#lecPer").innerHTML=PERIODS.map(p=>`<option value="${p.id}">${esc(p.name)}　${esc(p.range)}</option>`).join("");
+$("#lecPer").onchange=ev=>{lecPeriod(ev.target.value);ev.target.blur()};
+$("#lecPrev").onclick=()=>lecStep(-1);$("#lecNext").onclick=()=>lecStep(1);$("#lecExit").onclick=()=>setLecture(false);
+$("#lecChart").onclick=()=>{const on=document.body.classList.toggle("lec-chart");$("#lecChart").setAttribute("aria-pressed",on);$("#lecChart").textContent=on?"收起圖表":"看圖表"};
+$("#lectureBtn").onclick=()=>setLecture(!lecOn());
+addEventListener("keydown",ev=>{if(!lecOn()||state.view!=="history"||!state.hp||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)||(document.activeElement.closest&&document.activeElement.closest(".lc-svg")))return;
+  if(ev.key==="ArrowRight"||ev.key==="PageDown"){ev.preventDefault();lecStep(1)}else if(ev.key==="ArrowLeft"||ev.key==="PageUp"){ev.preventDefault();lecStep(-1)}else if(ev.key==="Escape")setLecture(false)});
 
 /* ---------- 故事導讀：閱讀模式 ---------- */
 // 故事依年代排序；專題的 k 不是年份時用這裡的範圍
@@ -19919,13 +20002,18 @@ function openStory(id,top){
   $("#rdTitle").textContent=s.b.t;$("#rdSec").textContent="約 "+s.min+" 分鐘";
   body.innerHTML=storyHtml(s);r.hidden=false;document.body.classList.add("rd-on");
   $("#rdReturn").hidden=true;rdRet=null;
-  if(location.hash!=="#story-"+id)history.replaceState(null,"","#story-"+id);
-  sc.scrollTop=top||0;rdProg();sc.focus({preventScroll:true});
+  syncUrl();
+  fitPre(body);sc.scrollTop=top||0;rdProg();sc.focus({preventScroll:true});
   body.querySelectorAll("[data-to]").forEach(a=>a.onclick=ev=>{ev.preventDefault();const t=document.getElementById("rd-"+a.dataset.to);if(t)t.scrollIntoView({block:"start"})});
   body.querySelectorAll("[data-story]").forEach(b=>b.onclick=()=>{if(b.dataset.story)openStory(b.dataset.story)});
   body.querySelectorAll(".rd-ln,.linkbtn[data-k]").forEach(b=>b.onclick=()=>storyJump(b.dataset.k,b.dataset.v,b.textContent));
 }
-function closeStory(){if(!rdCur)return;$("#reader").hidden=true;document.body.classList.remove("rd-on");rdCur=null;if(location.hash.startsWith("#story-"))history.replaceState(null,"","#"+state.view)}
+function fitPre(root){root.querySelectorAll(".rd-pre").forEach(p=>{p.style.fontSize="";if(p.nextElementSibling&&p.nextElementSibling.classList.contains("rd-hint"))p.nextElementSibling.remove();
+  if(p.scrollWidth<=p.clientWidth+1)return;const cs=getComputedStyle(p),f=parseFloat(cs.fontSize),pad=parseFloat(cs.paddingLeft)*2;
+  p.style.fontSize=Math.max(9.5,Math.floor(f*(p.clientWidth-pad)/(p.scrollWidth-pad)*20)/20-.1)+"px";
+  if(p.scrollWidth>p.clientWidth+1)p.insertAdjacentHTML("afterend",'<p class="rd-hint">↔ 上圖可以左右滑動</p>')})}
+addEventListener("resize",()=>{if(rdCur)fitPre($("#rdBody"))});
+function closeStory(){if(!rdCur)return;$("#reader").hidden=true;document.body.classList.remove("rd-on");rdCur=null;syncUrl()}
 function storyJump(k,v,label){
   const s=rdCur,top=$("#rdScroll").scrollTop;closeStory();
   rdRet={id:s.id,top};$("#rdRetGo").textContent="↩ 回到故事："+s.b.t;$("#rdReturn").hidden=false;
@@ -19949,14 +20037,24 @@ function storyCat(){if(!STO.length)return"";const tot=STO.reduce((a,s)=>a+s.min,
   <p>每篇 10–25 分鐘，用故事把一個專題的來龍去脈講完：主角是誰、為什麼發生、後來怎樣。適合第一次接觸、或講課前快速複習；下方的專題是重點筆記。</p>
   <div class="rd-grid">${STO.map(s=>`<button type="button" class="rd-it" data-story="${s.id}"><span>${esc(s.b.k)}</span><b>${esc(s.b.t)}</b><em>${s.min} 分</em></button>`).join("")}</div></details>`}
 function periodStories(p){const a=p.a,b=p.b,ev=new Set(H.filter(h=>pOfH(h)===p&&h.bg).map(h=>h.bg));
-  return STO.filter(s=>ev.has(s.id)||(s.yr[0]<b&&s.yr[1]>=a&&(s.yr[1]-s.yr[0])<(b-a)*3+60))}
+  // 被這個時期最多事件引用的排前面，其餘依年代
+  const n=id=>H.filter(h=>pOfH(h)===p&&h.bg===id).length;
+  return STO.filter(s=>ev.has(s.id)||(s.yr[0]<b&&s.yr[1]>=a&&(s.yr[1]-s.yr[0])<(b-a)*3+60)).sort((x,y)=>n(y.id)-n(x.id))}
 
 /* ---------- 回頂部 ---------- */
 addEventListener("scroll",()=>{$("#totop").hidden=scrollY<600},{passive:true});
 $("#totop").onclick=()=>scrollTo({top:0});
 $("#downhint").onclick=()=>{const el=dnEl;downHint(null);if(el)el.scrollIntoView({block:"start",behavior:"smooth"})};
 
-function route(){const h=location.hash.slice(1);if(h.startsWith("story-")&&storyOf(h.slice(6))){if(state.view!=="background")setView("background",false);openStory(h.slice(6))}else{closeStory();setView(h||"history",false)}}
+function route(){const h=decodeURIComponent(location.hash.slice(1)),m=/^(story|event|period|person|topic)-(.+)$/.exec(h),id=m&&m[2];
+  if(m&&m[1]==="story"&&storyOf(id)){if(state.view!=="background")setView("background");openStory(id);syncUrl(true);return}
+  closeStory();
+  if(m&&m[1]==="event"&&HK[id]){const e=HK[id];setView("history");hallOpen(pOfH(e).id,e.id);setTimeout(()=>{if(innerWidth>=700&&!document.body.classList.contains("lecture"))$("#hCard").scrollIntoView({block:"start"})},80)}
+  else if(m&&m[1]==="period"&&PERIODS.some(p=>p.id===id)){setView("history");hallOpen(id)}
+  else if(m&&m[1]==="person"&&PK[id]){state.person=id;setView("people");setTimeout(()=>$("#pCard").scrollIntoView({block:"start"}),30)}
+  else if(m&&m[1]==="topic"&&BG.some(b=>b.id===id))gotoBg(id);
+  else{if(h==="history"||!h){state.hp=null;state.hsel=null}if(h==="people")state.person=null;setView(m?"history":h||"history")}
+  syncUrl(true)}
 route();
 </script>
 </body>

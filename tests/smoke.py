@@ -71,7 +71,7 @@ with sync_playwright() as p:
                 for(const x of (h.why||[]).concat(h.so||[]))if(!x.t||!["d","s"].includes(x.k))return false}
               for(const t of THREADS)for(const st of t.steps){if(st.ref&&st.ref.startsWith("lee:")){if(!leeFind(st.ref))return false}else if(st.ref){if(!HK[st.ref])return false}else if(!BG.find(g=>g.id===st.bg))return false}
               return true})()"""))
-        check(f"{n} 同期世界 12 則、全期圖有同期世界泳道", ev("H.filter(h=>h.ctx==='世界').length")==12 and ev("lcAll.data.lanes.some(l=>l.id==='world'&&l.items.length===12)"))
+        check(f"{n} 同期世界 17 則、全期圖有同期世界泳道", ev("H.filter(h=>h.ctx==='世界').length")==17 and ev("lcAll.data.lanes.some(l=>l.id==='world'&&l.items.length===17)"))
         ev("setView('history');hallOpen('p3',HK['treaty-shimonoseki-1895'].id)"); pg.wait_for_timeout(300)
         check(f"{n} 事件卡有前因、影響與「直接／學者解釋」標示", pg.locator("#hCard .cause h4").count()>=2 and pg.locator("#hCard .kind").count()>=2)
         check(f"{n} 事件卡有相關事件按鈕", pg.locator("#hCard [data-rel]").count()>=2)

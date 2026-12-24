@@ -240,6 +240,7 @@ mark{background:color-mix(in srgb,var(--gold) 30%,transparent);color:inherit;bor
 .pb small{font-size:12.5px;line-height:1.5;color:var(--muted)}
 .pb[aria-pressed=true]{border-color:var(--seal);box-shadow:inset 0 0 0 1px var(--seal)}
 .pb[aria-pressed=true] b{color:var(--seal)}
+.pgrid>#pCard{grid-column:1/-1;margin:2px 0 6px}
 #pCard{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--seal);border-radius:8px;padding:16px 18px;scroll-margin-top:110px}
 #pCard h3{font-family:var(--display);font-size:22px;margin:0}
 #pCard h3 small{font-family:var(--body);font-size:14px;color:var(--muted);font-weight:400;margin-left:8px}
@@ -1162,8 +1163,23 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>LC_ALL.for
 
 /* 事件卡：桌機在右側固定、平板與手機從下方滑出 */
 function cardIdle(c,me,on){c.classList.toggle("idle",on);c.parentElement.classList.toggle("idle",on);if(on)c.innerHTML=""}
-/* 寬螢幕事件卡在圖表下方：卡片頂端不在畫面內時，捲到圖表下半與卡片同時可見 */
-function cardReveal(c){if(innerWidth<700||c.classList.contains("idle"))return;const h=c.querySelector("h3");downHint(c,"事件卡在下方"+(h?"："+h.textContent:""))}
+/* 點圖上的事件後，讓「整張圖＋事件卡開頭」同時在畫面內：
+   寬螢幕：卡片在畫面外時捲一次，但最多捲到圖表頂端貼齊分頁列為止（圖表永遠完整可見，可以接著點別的事件）；
+   之後再點，卡片已在畫面內就不再捲動。螢幕太矮放不下時，底部再顯示「↓ 事件卡在下方」提示。
+   窄螢幕：卡片從底部滑出，若點的那一列被卡片蓋住，捲到卡片上方。 */
+const smooth=()=>matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth";
+function topBar(){const t=document.querySelector(".tabs");return t?t.offsetHeight:0}/* 分頁列黏在頂端時的高度 */
+function cardReveal(c,chart){if(c.classList.contains("idle")||document.body.classList.contains("lecture"))return;
+  requestAnimationFrame(()=>{
+    if(innerWidth<700){const row=chart&&chart.querySelector(".lc-row.sel");if(!row||!c.classList.contains("open"))return;
+      const rb=row.getBoundingClientRect(),lim=innerHeight-c.offsetHeight-8,top=topBar()+8;
+      if(rb.bottom>lim||rb.top<top)window.scrollBy({top:rb.bottom>lim?Math.min(rb.bottom-lim,rb.top-top):rb.top-top,behavior:smooth()});return}
+    keepBoth(c,chart,"事件卡在下方")})}
+/* 共用：捲最少的距離讓卡片開頭露出，但 anchor（圖表或被點的那一格）的頂端不會被捲出畫面 */
+function keepBoth(c,anchor,label){const ct=c.getBoundingClientRect().top,want=Math.min(300,innerHeight*.4);
+  let d=ct-(innerHeight-want);if(anchor)d=Math.min(d,anchor.getBoundingClientRect().top-topBar()-8);
+  if(d>4)window.scrollBy({top:d,behavior:smooth()});else d=0;
+  downHint(null);if(ct-d>innerHeight-140){const h=c.querySelector("h3");downHint(c,label+(h&&h.firstChild?"："+h.firstChild.textContent.trim():""))}}
 /* 點選後不自動捲走畫面（使用者常會連續點不同項目）；內容出現在畫面下方時，底部顯示一顆輕提示，點了才捲過去，捲到就自動消失 */
 let dnEl=null;
 function downHint(el,label){const b=document.getElementById("downhint");dnEl=null;if(!b)return;b.hidden=true;if(!el)return;
@@ -1209,7 +1225,7 @@ function renderOv(){
   $("#ovAll").setAttribute("aria-pressed",state.ovAll);$("#ovAll").textContent=state.ovAll?"只顯示主要事件":"顯示全部事件";
 }
 function ovMark(){if(lcOv)lcSel(lcOv,state.ovSel==null?null:String(state.ovSel))}
-function ovSelect(id,scroll){state.ovSel=id;if(lcOv)lcSel(lcOv,String(id),scroll);ovCard();cardOpen($("#ovCard"),true);if(scroll)cardReveal($("#ovCard"))}
+function ovSelect(id,scroll){state.ovSel=id;if(lcOv)lcSel(lcOv,String(id),scroll);ovCard();cardOpen($("#ovCard"),true);if(scroll)cardReveal($("#ovCard"),$("#lcOv"))}
 function ovCard(){
   const c=$("#ovCard");const e=E.find(x=>x.id===state.ovSel);
   if(!e){cardIdle(c,lcOv,true);cardOpen(c,false);return}
@@ -1258,7 +1274,10 @@ const HALL_BARS=[
  [1912,1928,"北洋政府",1,0,"同期中國大陸：北洋政府（北京）1912–1928，起訖為常見定義（也有 1913 起算、1928 年 6 月或 12 月結束等說法），詳見事件卡"],[1925,1948,"國民政府",2,0,"同期中國大陸：國民政府 1925–1948（1925 廣州成立，1927 起設於南京；1948 行憲後改組為總統府）。1925–1928 與北京的北洋政府並立"],[1948,1949.9,"行憲後政府",2,0,"1948 年 5 月起行憲後的中華民國政府仍在大陸執政，至 1949 年底遷設臺北"],[1949,2027,"中華人民共和國（中國大陸）",1,0,"1949 年起中國大陸的政府"]];
 const GOV_BARS=["荷蘭","西班牙","鄭氏","清朝","日本","中華民國"];
 let lcAll=null,lcP=null;
-function hallOpen(pid,sel,browse){state.hp=pid;state.hsel=sel||null;syncUrl();renderHistory();if(browse){const p=PERIODS.find(x=>x.id===pid);downHint($("#hPanel"),"已打開「"+(p?p.name:"")+"」，在下方");return}setTimeout(()=>$("#hPanel").scrollIntoView({block:"start",behavior:"smooth"}),50)}
+/* browse=true：只打開時期（時期方塊、色帶），畫面不動＋底部提示；browse="event"：點全期圖上的事件，帶到該時期的圖表，事件卡同時出現在圖下（手機是底部卡） */
+function hallOpen(pid,sel,browse){state.hp=pid;state.hsel=sel||null;syncUrl();renderHistory();
+  if(browse==="event"){downHint(null);cardReveal($("#hCard"),$("#lcP"));return}
+  if(browse){const p=PERIODS.find(x=>x.id===pid);downHint($("#hPanel"),"已打開「"+(p?p.name:"")+"」，在下方");return}setTimeout(()=>$("#hPanel").scrollIntoView({block:"start",behavior:"smooth"}),50)}
 const hItem=h=>({key:h.id,y:h.y,md:h.md,lab:h.s||h.t.slice(0,8),conf:h.conf,title:h.y+(h.md?" "+h.md:"")+"　"+h.t,full:h.t});
 const lItem=e=>({key:"e"+e.id,y:e.y,md:e.md,lab:leeShort(e),title:e.y+(e.md?" "+e.md:"")+"　"+e.t+"（李登輝線）",full:e.t});
 function barsIn(a,b,gov,click){return HALL_BARS.filter(x=>GOV_BARS.includes(x[2])===gov&&x[1]>a&&x[0]<b).map(([xa,xb,n,,,tip])=>({a:Math.max(a,xa),b:Math.min(b,xb),label:n,title:tip,soft:!gov||n==="西班牙",list:gov&&xa>=a,click}))}
@@ -1273,7 +1292,7 @@ function hallData(){
     {id:"pol",items:HH.filter(h=>h.track!=="政權"&&!h.ctx).map(hItem)},
     {id:"lee",bars:[{a:1923,b:2020.6,label:"李登輝生平",soft:true,title:"李登輝生平（1923–2020）",click}],items:E.filter(e=>e.key).map(lItem)}]}}
 function renderHall(){
-  if(!lcAll)lcAll=lcMake($("#lcAll"),{label:"台灣史全期泳道圖",list:false,data:hallData,onSelect:k=>{if(k[0]==="e"){const e=E.find(x=>x.id===+k.slice(1));hallOpen(pOf(e.y).id,k,true)}else{const h=H.find(x=>x.id===k);hallOpen(pOfH(h).id,k,true)}}});
+  if(!lcAll)lcAll=lcMake($("#lcAll"),{label:"台灣史全期泳道圖",list:false,data:hallData,onSelect:k=>{const pid=k[0]==="e"?pOf(E.find(x=>x.id===+k.slice(1)).y).id:pOfH(H.find(x=>x.id===k)).id;hallOpen(pid,k,"event")}});
   lcRender(lcAll)}
 function renderHistory(){
   const box=$("#hBlocks");
@@ -1308,7 +1327,7 @@ function hPanel(){
   $("#lcP").hidden=false;
   lcP.z=1;lcP.sel=state.hsel;lcRender(lcP);if(state.hsel)lcSel(lcP,state.hsel,true);
   hCard();cardOpen($("#hCard"),!!state.hsel);lecBar()}
-function hSelect(k,reveal){state.hsel=k;syncUrl();if(lcP)lcSel(lcP,k,reveal);hCard();cardOpen($("#hCard"),true);lecBar();if(document.body.classList.contains("lecture"))window.scrollTo({top:0});else if(reveal)cardReveal($("#hCard"))}
+function hSelect(k,reveal){state.hsel=k;syncUrl();if(lcP)lcSel(lcP,k,reveal);hCard();cardOpen($("#hCard"),true);lecBar();if(document.body.classList.contains("lecture"))window.scrollTo({top:0});else if(reveal)cardReveal($("#hCard"),$("#lcP"))}
 const H_NOTE='點圖上的事件，看中性陳述、各方稱謂、來源與可信度<span class="lc-wonly">；「+N」點一下放大，鍵盤左右鍵可逐則瀏覽</span>。';
 function hCard(){
   const c=$("#hCard"),k=state.hsel;
@@ -1349,7 +1368,7 @@ function hCard(){
   c.querySelectorAll("[data-bg]").forEach(b=>b.onclick=()=>{cardOpen(c,false);state.hback={pid:state.hp,sel:k};gotoBg(b.dataset.bg)});
   wireStory(c);
   c.querySelectorAll("[data-rel]").forEach(b=>b.onclick=()=>gotoH(HK[b.dataset.rel]));
-  c.querySelectorAll("[data-who]").forEach(b=>b.onclick=()=>{cardOpen(c,false);state.hback={pid:state.hp,sel:k};state.person=b.dataset.who;setView("people");window.scrollTo({top:0})});
+  c.querySelectorAll("[data-who]").forEach(b=>b.onclick=()=>{cardOpen(c,false);state.hback={pid:state.hp,sel:k};state.person=b.dataset.who;setView("people");setTimeout(()=>$("#pCard").scrollIntoView({block:"start"}),30)});
   c.querySelectorAll("[data-th]").forEach(b=>b.onclick=()=>{cardOpen(c,false);openThread(b.dataset.th)});
   const ln=$("#hLeeNear");if(ln)ln.onclick=()=>{cardOpen(c,false);state.hback={pid:state.hp,sel:k};setView("overview");ovSelect(near.id,true);window.scrollTo({top:0})}
 }
@@ -1377,8 +1396,11 @@ function openThread(id){state.th=id;if(state.view!=="history")setView("history")
 function eventsOfPerson(id){return H.filter(h=>(h.who||[]).includes(id)).sort((a,b)=>lcYear(a.y,a.md)-lcYear(b.y,b.md))}
 function renderPeople(){
   const list=PEOPLE.slice().sort((a,b)=>(parseInt(a.years.replace(/[^\d]/g,"").slice(0,4))||0)-(parseInt(b.years.replace(/[^\d]/g,"").slice(0,4))||0));
+  {const pc=$("#pCard");if(pc.parentElement===$("#pGrid"))$("#pGrid").after(pc)}
   $("#pGrid").innerHTML=list.map(p=>`<button class="pb" data-p="${p.id}" aria-pressed="${state.person===p.id}"><b>${esc(p.name)}</b><span>${esc(p.years)}　${esc(p.role)}</span><small>${esc(p.one)}</small></button>`).join("");
-  $("#pGrid").querySelectorAll(".pb").forEach(b=>b.onclick=()=>{state.person=state.person===b.dataset.p?null:b.dataset.p;syncUrl();renderPeople();if(state.person){const n=$("#pCard h3");downHint($("#pCard"),"人物卡在下方"+(n&&n.firstChild?"："+n.firstChild.textContent.trim():""))}else downHint(null)});
+  $("#pGrid").querySelectorAll(".pb").forEach(b=>b.onclick=()=>{const y0=b.getBoundingClientRect().top;state.person=state.person===b.dataset.p?null:b.dataset.p;syncUrl();renderPeople();
+    {const nb=$(`#pGrid .pb[data-p="${b.dataset.p}"]`),dy=nb?nb.getBoundingClientRect().top-y0:0;if(Math.abs(dy)>2)window.scrollBy({top:dy,behavior:"instant"})}/* 上方的卡片收起時，被點的格子留在原位 */
+    if(state.person){const pc=$("#pCard"),pb=$(`#pGrid .pb[data-p="${state.person}"]`);requestAnimationFrame(()=>keepBoth(pc,pb,"人物卡在下方"))}else downHint(null)});
   const p=PK[state.person],box=$("#pCard");box.hidden=!p;if(!p)return;
   const evs=eventsOfPerson(p.id);
   box.innerHTML=`<h3>${esc(p.name)}<small>${esc(p.years)}</small></h3><p class="role">${esc(p.role)}</p><p class="one">${esc(p.one)}</p>
@@ -1389,7 +1411,12 @@ function renderPeople(){
   ${(p.src||[]).length?`<p class="src">來源：${p.src.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.t)}</a>`).join("、")}</p>`:""}<div class="act">${shareBtn("person-"+p.id)}</div>`;wireShare(box);
   box.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>{const h=H.find(x=>x.id===b.dataset.h),pid=p.id;setView("history");hallOpen(pOfH(h).id,h.id);state.hback={person:pid};refreshPill();});
   box.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{state.person=b.dataset.k;syncUrl();renderPeople();$("#pCard").scrollIntoView({block:"start",behavior:"smooth"})});
+  pInline();
 }
+/* 人物卡插在被點那一格所在列的下面（橫跨整列），不用捲到格子最下方去找 */
+function pInline(){const box=$("#pCard"),g=$("#pGrid"),sel=g.querySelector(`.pb[data-p="${state.person}"]`);if(box.hidden||!sel||!g.offsetParent)return;
+  const bs=[...g.querySelectorAll(".pb")],top=sel.offsetTop;let last=sel;bs.forEach(b=>{if(b.offsetTop===top)last=b});last.after(box)}
+addEventListener("resize",()=>{if(state.view==="people"&&state.person){const g=$("#pGrid"),pc=$("#pCard");if(pc.parentElement===g)g.after(pc);pInline()}});
 
 
 /* ---------- 全站搜尋、學習路徑、講課模式 ---------- */
